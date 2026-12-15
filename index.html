@@ -6,10 +6,13 @@
     <title>NetShield | Network Monitoring</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <div class="sidebar">
+
     <div class="logo">🛡️ NETSHIELD</div>
+
     <p class="side-label">MAIN MENU</p>
 
     <a href="#overview" class="nav-link active">▦ Dashboard</a>
@@ -18,6 +21,7 @@
     <a href="#security" class="nav-link">🔒 Security & ACL</a>
     <a href="#recovery" class="nav-link">↻ Failure Recovery</a>
     <a href="#incidents" class="nav-link">⚠ Incident Analysis</a>
+    <a href="#performance" class="nav-link">📊 Network Performance</a>
     <a href="#logs" class="nav-link">▤ Activity Logs</a>
 
     <div class="sidebar-bottom">
@@ -25,11 +29,16 @@
         <span>Network Simulation</span>
         <small>Packet Tracer</small>
     </div>
+
 </div>
+
 
 <main class="main-content">
 
+    <!-- HEADER -->
+
     <header>
+
         <div>
             <h1>Network Dashboard</h1>
             <p>Campus Network Monitoring, Security & Automatic Recovery</p>
@@ -39,9 +48,12 @@
             <span class="live-badge">● DEMO MODE</span>
             <span id="clock"></span>
         </div>
+
     </header>
 
+
     <!-- NETWORK OVERVIEW -->
+
     <section id="overview">
 
         <h2>Network Overview</h2>
@@ -82,7 +94,9 @@
 
     </section>
 
+
     <!-- NETWORK TOPOLOGY -->
+
     <section id="topology">
 
         <div class="section-heading">
@@ -94,7 +108,8 @@
 
             <div class="network-map">
 
-                <svg class="network-lines" viewBox="0 0 800 620"
+                <svg class="network-lines"
+                     viewBox="0 0 800 620"
                      preserveAspectRatio="none">
 
                     <line x1="180" y1="310" x2="620" y2="310"/>
@@ -116,75 +131,108 @@
 
                 </svg>
 
+
+                <!-- FACULTY PCS -->
+
                 <div class="pc-node faculty-pc1">
+
                     <div class="pc-icon">🖥️</div>
                     <h4>Faculty-PC1</h4>
                     <p>192.168.30.2</p>
                     <span class="online">● ONLINE</span>
+
                 </div>
 
                 <div class="pc-node faculty-pc2">
+
                     <div class="pc-icon">🖥️</div>
                     <h4>Faculty-PC2</h4>
                     <p>192.168.30.3</p>
                     <span class="online">● ONLINE</span>
+
                 </div>
 
+
+                <!-- ADMIN PCS -->
+
                 <div class="pc-node admin-pc1">
+
                     <div class="pc-icon">🖥️</div>
                     <h4>ADMIN-PC1</h4>
                     <p>192.168.10.2</p>
                     <span class="online">● ONLINE</span>
+
                 </div>
 
                 <div class="pc-node admin-pc2">
+
                     <div class="pc-icon">🖥️</div>
                     <h4>ADMIN-PC2</h4>
                     <p>192.168.10.3</p>
                     <span class="online">● ONLINE</span>
+
                 </div>
 
+
+                <!-- ROUTERS -->
+
                 <div class="packet-router router-r0">
+
                     <div class="router-icon">R0</div>
                     <h3>Faculty Router</h3>
                     <p>192.168.30.1</p>
                     <span class="online">● ONLINE</span>
+
                 </div>
 
                 <div class="packet-router router-r1">
+
                     <div class="router-icon">R1</div>
                     <h3>Admin Router</h3>
                     <p>192.168.10.1</p>
                     <span class="online">● ONLINE</span>
+
                 </div>
 
                 <div class="packet-router router-r2">
+
                     <div class="router-icon">R2</div>
                     <h3>Lab Router</h3>
                     <p>192.168.20.1</p>
                     <span class="online">● ONLINE</span>
+
                 </div>
 
+
+                <!-- LAB PCS -->
+
                 <div class="pc-node lab-pc1">
+
                     <div class="pc-icon">🖥️</div>
                     <h4>LAB-PC1</h4>
                     <p>192.168.20.2</p>
                     <span class="online">● ONLINE</span>
+
                 </div>
 
                 <div class="pc-node lab-pc2">
+
                     <div class="pc-icon">🖥️</div>
                     <h4>LAB-PC2</h4>
                     <p>192.168.20.3</p>
                     <span class="online">● ONLINE</span>
+
                 </div>
 
             </div>
 
+
             <div class="topology-legend">
+
                 <span><i class="legend-line"></i> Router-to-Router Link</span>
                 <span class="green-text">● Active Router</span>
                 <span class="green-text">● End Device</span>
+
             </div>
 
             <p class="topology-note">
@@ -197,7 +245,9 @@
 
     </section>
 
+
     <!-- OSPF MONITORING -->
+
     <section id="routing">
 
         <h2>OSPF Routing Monitoring</h2>
@@ -235,6 +285,7 @@
 
             </div>
 
+
             <div class="panel">
 
                 <h3>Department Networks</h3>
@@ -265,7 +316,9 @@
 
     </section>
 
+
     <!-- SECURITY AND ACL -->
+
     <section id="security">
 
         <h2>Security & Access Control</h2>
@@ -288,6 +341,7 @@
                 </thead>
 
                 <tbody>
+
                     <tr>
                         <td>192.168.10.2</td>
                         <td>192.168.30.2</td>
@@ -299,6 +353,7 @@
                         <td>Any</td>
                         <td><span class="allowed">PERMIT</span></td>
                     </tr>
+
                 </tbody>
 
             </table>
@@ -312,7 +367,9 @@
 
     </section>
 
+
     <!-- FAILURE RECOVERY -->
+
     <section id="recovery">
 
         <h2>Failure Detection & Recovery</h2>
@@ -355,13 +412,16 @@
 
     </section>
 
-    <!-- NEW: NETWORK INCIDENT ANALYSIS -->
+
+    <!-- INCIDENT ANALYSIS -->
+
     <section id="incidents">
 
         <div class="section-heading">
             <h2>Network Incident Detection & Analysis</h2>
             <span class="tag">Incident Management</span>
         </div>
+
 
         <div class="incident-overview">
 
@@ -385,27 +445,38 @@
 
         </div>
 
+
         <div class="panel incident-panel">
 
             <div class="section-heading">
+
                 <h3>Incident Investigation</h3>
+
                 <span id="incident-badge" class="incident-badge">
                     NO ACTIVE INCIDENT
                 </span>
+
             </div>
 
+
             <div id="no-incident" class="no-incident">
+
                 <div class="incident-icon">✓</div>
+
                 <h3>No Active Network Incidents</h3>
+
                 <p>
                     The network is operating in its normal demonstration state.
                     Use the failure simulation to generate an incident.
                 </p>
+
             </div>
+
 
             <div id="incident-details" class="incident-details hidden">
 
                 <div class="incident-title">
+
                     <div>
                         <span class="small-label">INCIDENT IDENTIFIER</span>
                         <h2 id="incident-id">NS-0001</h2>
@@ -414,7 +485,9 @@
                     <span id="incident-severity" class="severity-badge">
                         HIGH
                     </span>
+
                 </div>
+
 
                 <div class="incident-grid">
 
@@ -445,10 +518,13 @@
 
                     <div class="incident-info">
                         <span>Incident Status</span>
-                        <strong id="incident-status" class="yellow-text">INVESTIGATING</strong>
+                        <strong id="incident-status" class="yellow-text">
+                            INVESTIGATING
+                        </strong>
                     </div>
 
                 </div>
+
 
                 <div class="diagnostic-box">
 
@@ -459,6 +535,7 @@
                     </p>
 
                 </div>
+
 
                 <div class="alternate-path-box">
 
@@ -480,6 +557,7 @@
 
                 </div>
 
+
                 <div id="resolution-message" class="resolution-message hidden">
                     Incident resolved. Primary link marked as restored
                     in the dashboard demonstration.
@@ -488,6 +566,7 @@
             </div>
 
         </div>
+
 
         <div class="panel history-panel">
 
@@ -533,7 +612,161 @@
 
     </section>
 
+
+    <!-- NETWORK PERFORMANCE MONITORING - NEW -->
+
+    <section id="performance">
+
+        <div class="section-heading">
+            <h2>Network Performance Monitoring</h2>
+            <span class="tag">Performance Analytics</span>
+        </div>
+
+
+        <div class="performance-notice">
+
+            <span>ℹ DEMONSTRATION MODE</span>
+
+            <p>
+                Performance values are simulated for dashboard demonstration.
+                They are not live measurements from Cisco Packet Tracer.
+            </p>
+
+        </div>
+
+
+        <!-- PERFORMANCE CARDS -->
+
+        <div class="performance-grid">
+
+            <div class="performance-card">
+                <span>Network Availability</span>
+                <h2 id="availability">100%</h2>
+                <small>Inter-router link availability</small>
+            </div>
+
+            <div class="performance-card">
+                <span>Average Response Time</span>
+                <h2 id="response-time">18 ms</h2>
+                <small>Simulated network latency</small>
+            </div>
+
+            <div class="performance-card">
+                <span>Active Routers</span>
+                <h2 id="active-routers">3 / 3</h2>
+                <small>Router availability</small>
+            </div>
+
+            <div class="performance-card">
+                <span>Network Uptime</span>
+                <h2 id="uptime">99.9%</h2>
+                <small>Illustrative uptime indicator</small>
+            </div>
+
+        </div>
+
+
+        <!-- ROUTER STATUS -->
+
+        <div class="panel performance-panel">
+
+            <h3>Router Health Status</h3>
+
+            <div class="router-health-grid">
+
+                <div class="health-item">
+
+                    <div class="health-icon">R0</div>
+
+                    <div>
+                        <strong>Faculty Router</strong>
+                        <p id="r0-health" class="green-text">● ONLINE</p>
+                    </div>
+
+                </div>
+
+
+                <div class="health-item">
+
+                    <div class="health-icon">R1</div>
+
+                    <div>
+                        <strong>Administration Router</strong>
+                        <p id="r1-health" class="green-text">● ONLINE</p>
+                    </div>
+
+                </div>
+
+
+                <div class="health-item">
+
+                    <div class="health-icon">R2</div>
+
+                    <div>
+                        <strong>Computer Lab Router</strong>
+                        <p id="r2-health" class="green-text">● ONLINE</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- LINK STATUS -->
+
+        <div class="panel performance-panel">
+
+            <h3>Inter-Router Link Availability</h3>
+
+            <div class="link-health-grid">
+
+                <div class="link-item">
+                    <span>R0 ↔ R1</span>
+                    <strong id="link-r0-r1" class="green-text">● ACTIVE</strong>
+                </div>
+
+                <div class="link-item">
+                    <span>R0 ↔ R2</span>
+                    <strong id="link-r0-r2" class="green-text">● ACTIVE</strong>
+                </div>
+
+                <div class="link-item">
+                    <span>R1 ↔ R2</span>
+                    <strong id="link-r1-r2" class="green-text">● ACTIVE</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESPONSE TIME GRAPH -->
+
+        <div class="panel performance-panel">
+
+            <div class="section-heading">
+
+                <h3>Response Time History</h3>
+
+                <span class="tag">Simulated Latency</span>
+
+            </div>
+
+            <div class="performance-chart" id="performance-chart"></div>
+
+            <p class="chart-label">
+                Response time in milliseconds | Values update automatically
+            </p>
+
+        </div>
+
+    </section>
+
+
     <!-- ACTIVITY LOGS -->
+
     <section id="logs">
 
         <h2>Network Activity Logs</h2>
@@ -549,6 +782,7 @@
                 </button>
 
             </div>
+
 
             <div id="log-list">
 
@@ -586,13 +820,16 @@
 
     </section>
 
+
     <footer>
         NETSHIELD © 2026 | Campus Network Monitoring & Security System
     </footer>
 
 </main>
 
+
 <!-- DEVICE DETAILS POPUP -->
+
 <div id="deviceModal" class="device-modal">
 
     <div class="device-modal-content">
@@ -606,6 +843,7 @@
     </div>
 
 </div>
+
 
 <script src="script.js"></script>
 

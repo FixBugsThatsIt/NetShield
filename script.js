@@ -30,10 +30,12 @@ function addLog(type, message, color) {
     const time = new Date().toLocaleTimeString();
 
     const timeElement = document.createElement("span");
+
     timeElement.className = "log-time";
     timeElement.textContent = time;
 
     const messageElement = document.createElement("span");
+
     messageElement.className = color;
     messageElement.textContent = type + ": " + message;
 
@@ -87,8 +89,11 @@ function getCurrentTime() {
 function createIncident() {
 
     if (activeIncident) {
+
         alert("An active incident already exists. Restore the link first.");
+
         return;
+
     }
 
     incidentCounter++;
@@ -119,7 +124,7 @@ function createIncident() {
     badge.classList.add("active-incident");
 
 
-    // HIDE NO INCIDENT MESSAGE
+    // SHOW INCIDENT DETAILS
 
     document.getElementById("no-incident")
         .classList.add("hidden");
@@ -128,7 +133,7 @@ function createIncident() {
         .classList.remove("hidden");
 
 
-    // DISPLAY INCIDENT INFORMATION
+    // INCIDENT INFORMATION
 
     document.getElementById("incident-id").textContent =
         incidentID;
@@ -161,6 +166,7 @@ function createIncident() {
     // DIAGNOSTIC ANALYSIS
 
     document.getElementById("diagnostic-message").textContent =
+
         "The direct connection between Administration Router R1 and Faculty Router R0 has been marked unavailable in this dashboard demonstration. The alternate connection through Router R2 remains available. OSPF can recalculate the route and maintain communication using the alternate path.";
 
 
@@ -170,7 +176,7 @@ function createIncident() {
         .classList.add("hidden");
 
 
-    // ADD HISTORY ENTRY
+    // INCIDENT HISTORY
 
     addIncidentHistory(
         incidentID,
@@ -215,13 +221,16 @@ function addIncidentHistory(id, event, link, time, status) {
 
     row.id = "history-" + id;
 
+    const statusClass =
+        status === "ACTIVE" ? "blocked" : "allowed";
+
     row.innerHTML = `
         <td>${id}</td>
         <td>${event}</td>
         <td>${link}</td>
         <td>${time}</td>
         <td>
-            <span class="blocked">ACTIVE</span>
+            <span class="${statusClass}">${status}</span>
         </td>
     `;
 
@@ -268,6 +277,10 @@ function simulateFailure() {
     status.className = "yellow-text";
 
     createIncident();
+
+    // UPDATE PERFORMANCE DASHBOARD
+
+    updatePerformanceMonitoring();
 
 }
 
@@ -317,6 +330,7 @@ function restoreLink() {
     // UPDATE DIAGNOSTIC MESSAGE
 
     document.getElementById("diagnostic-message").textContent =
+
         "The Administration-Faculty link has been marked as restored in the dashboard demonstration. In the actual Packet Tracer setup, the router interface was restored using the no shutdown command.";
 
 
@@ -347,6 +361,11 @@ function restoreLink() {
         resolvedID + " resolved. Primary link marked as restored.",
         "green-text"
     );
+
+
+    // UPDATE PERFORMANCE DASHBOARD
+
+    updatePerformanceMonitoring();
 
 }
 
@@ -392,7 +411,6 @@ navLinks.forEach(link => {
 // ==================================
 // INTERACTIVE DEVICE INFORMATION
 // ==================================
-
 
 // POPUP ELEMENTS
 
@@ -580,6 +598,156 @@ document.addEventListener("keydown", function (event) {
 });
 
 
+// ==================================
+// NETWORK PERFORMANCE MONITORING
+// ==================================
+
+// SIMULATED RESPONSE TIME HISTORY
+
+let responseHistory = [18, 22, 20, 25, 21, 23, 18];
+
+
+// UPDATE PERFORMANCE DASHBOARD
+
+function updatePerformanceMonitoring() {
+
+    const failedLink = activeIncident !== null;
+
+
+    // SIMULATED RESPONSE TIME
+
+    let responseTime;
+
+    if (failedLink) {
+
+        responseTime = Math.floor(Math.random() * 15) + 30;
+
+    } else {
+
+        responseTime = Math.floor(Math.random() * 15) + 15;
+
+    }
+
+    document.getElementById("response-time").textContent =
+        responseTime + " ms";
+
+
+    // ROUTER STATUS
+
+    // All routers remain online because only one link fails.
+
+    document.getElementById("active-routers").textContent =
+        "3 / 3";
+
+    document.getElementById("r0-health").textContent =
+        "● ONLINE";
+
+    document.getElementById("r1-health").textContent =
+        "● ONLINE";
+
+    document.getElementById("r2-health").textContent =
+        "● ONLINE";
+
+
+    // LINK AVAILABILITY
+
+    const primaryLink = document.getElementById("link-r0-r1");
+
+    primaryLink.textContent =
+        failedLink ? "● FAILED" : "● ACTIVE";
+
+    primaryLink.className =
+        failedLink ? "red-text" : "green-text";
+
+
+    document.getElementById("link-r0-r2").textContent =
+        "● ACTIVE";
+
+    document.getElementById("link-r0-r2").className =
+        "green-text";
+
+
+    document.getElementById("link-r1-r2").textContent =
+        "● ACTIVE";
+
+    document.getElementById("link-r1-r2").className =
+        "green-text";
+
+
+    // NETWORK AVAILABILITY
+
+    // Two out of three inter-router links remain active.
+
+    document.getElementById("availability").textContent =
+        failedLink ? "67%" : "100%";
+
+
+    // ILLUSTRATIVE UPTIME
+
+    document.getElementById("uptime").textContent =
+        failedLink ? "99.8%" : "99.9%";
+
+
+    // UPDATE RESPONSE HISTORY
+
+    responseHistory.push(responseTime);
+
+    if (responseHistory.length > 7) {
+
+        responseHistory.shift();
+
+    }
+
+    updatePerformanceChart();
+
+}
+
+
+// ==================================
+// PERFORMANCE GRAPH
+// ==================================
+
+function updatePerformanceChart() {
+
+    const chart =
+        document.getElementById("performance-chart");
+
+    chart.innerHTML = "";
+
+    responseHistory.forEach(value => {
+
+        const bar = document.createElement("div");
+
+        bar.className = "chart-bar";
+
+        const height = Math.min(value * 2, 100);
+
+        bar.style.height = height + "%";
+
+        const label = document.createElement("span");
+
+        label.textContent = value;
+
+        bar.appendChild(label);
+
+        chart.appendChild(bar);
+
+    });
+
+}
+
+
+// ==================================
+// AUTOMATIC PERFORMANCE UPDATES
+// ==================================
+
+updatePerformanceMonitoring();
+
+setInterval(updatePerformanceMonitoring, 3000);
+
+
+// ==================================
 // INITIALIZE INCIDENT COUNTERS
+// ==================================
 
 updateIncidentCounters();

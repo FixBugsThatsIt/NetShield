@@ -203,6 +203,10 @@ section > h2,
     color: #facc15 !important;
 }
 
+.red-text {
+    color: #fb7185 !important;
+}
+
 .online {
     color: #4ade80;
     font-size: 11px;
@@ -761,6 +765,174 @@ button {
     padding: 25px;
 }
 
+/* ==================================
+   NETWORK PERFORMANCE MONITORING
+================================== */
+
+.performance-notice {
+    background: #172c46;
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.performance-notice span {
+    color: #38bdf8;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.performance-notice p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+.performance-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.performance-card {
+    background: #141f33;
+    border: 1px solid #263750;
+    border-radius: 12px;
+    padding: 22px;
+    transition: 0.3s;
+}
+
+.performance-card:hover {
+    border-color: #38bdf8;
+    transform: translateY(-3px);
+}
+
+.performance-card span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.performance-card h2 {
+    color: #4ade80;
+    font-size: 27px;
+    margin: 15px 0;
+}
+
+.performance-card small {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.performance-panel {
+    margin-bottom: 20px;
+}
+
+.router-health-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.health-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #101a2b;
+    border: 1px solid #263750;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.health-icon {
+    background: #075985;
+    color: white;
+    border-radius: 10px;
+    padding: 13px;
+    font-weight: bold;
+}
+
+.health-item strong {
+    font-size: 12px;
+}
+
+.health-item p {
+    font-size: 11px;
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+.link-health-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.link-item {
+    background: #101a2b;
+    border: 1px solid #263750;
+    border-radius: 9px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.link-item span {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.link-item strong {
+    font-size: 12px;
+}
+
+/* PERFORMANCE GRAPH */
+
+.performance-chart {
+    height: 230px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 15px;
+    padding: 30px 20px 20px;
+    background: #101a2b;
+    border-radius: 10px;
+    border: 1px solid #263750;
+}
+
+.chart-bar {
+    flex: 1;
+    max-width: 65px;
+    min-height: 20px;
+    background: linear-gradient(
+        to top,
+        #075985,
+        #38bdf8
+    );
+    border-radius: 7px 7px 0 0;
+    position: relative;
+    transition: height 0.5s ease;
+}
+
+.chart-bar span {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #38bdf8;
+    font-size: 11px;
+}
+
+.chart-label {
+    color: #64748b;
+    font-size: 11px;
+    text-align: center;
+    margin-top: 18px;
+}
+
 /* ACTIVITY LOGS */
 
 .log-item {
@@ -834,6 +1006,7 @@ button {
 }
 
 @keyframes popupAnimation {
+
     from {
         opacity: 0;
         transform: scale(0.9);
@@ -843,6 +1016,7 @@ button {
         opacity: 1;
         transform: scale(1);
     }
+
 }
 
 /* FOOTER */
@@ -871,6 +1045,15 @@ footer {
     }
 
     .two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .performance-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .router-health-grid,
+    .link-health-grid {
         grid-template-columns: 1fr;
     }
 
@@ -938,6 +1121,10 @@ footer {
 
     .route-path span {
         padding: 10px 14px;
+    }
+
+    .performance-grid {
+        grid-template-columns: 1fr;
     }
 
 }
