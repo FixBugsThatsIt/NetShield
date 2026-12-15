@@ -6,13 +6,10 @@
     <title>NetShield | Network Monitoring</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <div class="sidebar">
-
     <div class="logo">🛡️ NETSHIELD</div>
-
     <p class="side-label">MAIN MENU</p>
 
     <a href="#overview" class="nav-link active">▦ Dashboard</a>
@@ -29,307 +26,288 @@
         <span>Network Simulation</span>
         <small>Packet Tracer</small>
     </div>
-
 </div>
-
 
 <main class="main-content">
 
-    <!-- HEADER -->
+<header>
+    <div>
+        <h1>Network Dashboard</h1>
+        <p>Campus Network Monitoring, Security & Automatic Recovery</p>
+    </div>
 
-    <header>
+    <div class="header-right">
+        <span class="live-badge">● DEMO MODE</span>
+        <span id="clock"></span>
+    </div>
+</header>
 
-        <div>
-            <h1>Network Dashboard</h1>
-            <p>Campus Network Monitoring, Security & Automatic Recovery</p>
+<!-- NETWORK OVERVIEW -->
+<section id="overview">
+    <h2>Network Overview</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <span>Total Routers</span>
+            <h2>03</h2>
+            <small>Faculty | Admin | Lab</small>
         </div>
 
-        <div class="header-right">
-            <span class="live-badge">● DEMO MODE</span>
-            <span id="clock"></span>
+        <div class="card">
+            <span>Departments</span>
+            <h2>03</h2>
+            <small>Connected LAN networks</small>
         </div>
 
-    </header>
-
-
-    <!-- NETWORK OVERVIEW -->
-
-    <section id="overview">
-
-        <h2>Network Overview</h2>
-
-        <div class="cards">
-
-            <div class="card">
-                <span>Total Routers</span>
-                <h2>03</h2>
-                <small>Faculty | Admin | Lab</small>
-            </div>
-
-            <div class="card">
-                <span>Departments</span>
-                <h2>03</h2>
-                <small>Connected LAN networks</small>
-            </div>
-
-            <div class="card">
-                <span>Connected PCs</span>
-                <h2>06</h2>
-                <small>2 PCs per department</small>
-            </div>
-
-            <div class="card">
-                <span>Routing Protocol</span>
-                <h2 class="green-text">OSPF</h2>
-                <small>Process ID: 1 | Area 0</small>
-            </div>
-
-            <div class="card">
-                <span>Security</span>
-                <h2 class="green-text">ACTIVE</h2>
-                <small>Extended ACL 100</small>
-            </div>
-
+        <div class="card">
+            <span>Connected PCs</span>
+            <h2>06</h2>
+            <small>2 PCs per department</small>
         </div>
 
-    </section>
-
-
-    <!-- NETWORK TOPOLOGY -->
-
-    <section id="topology">
-
-        <div class="section-heading">
-            <h2>Network Topology</h2>
-            <span class="tag">3 Routers | 6 End Devices</span>
+        <div class="card">
+            <span>Routing Protocol</span>
+            <h2 class="green-text">OSPF</h2>
+            <small>Process ID: 1 | Area 0</small>
         </div>
 
-        <div class="topology-box">
+        <div class="card">
+            <span>Security</span>
+            <h2 class="green-text">ACTIVE</h2>
+            <small>Extended ACL 100</small>
+        </div>
 
-            <div class="network-map">
+    </div>
+</section>
 
-                <svg class="network-lines"
-                     viewBox="0 0 800 620"
-                     preserveAspectRatio="none">
+<!-- NETWORK TOPOLOGY -->
+<section id="topology">
 
-                    <line x1="180" y1="310" x2="620" y2="310"/>
-                    <line x1="180" y1="310" x2="400" y2="470"/>
-                    <line x1="620" y1="310" x2="400" y2="470"/>
+    <div class="section-heading">
+        <h2>Network Topology</h2>
+        <span class="tag">3 Routers | 6 End Devices</span>
+    </div>
 
-                    <line x1="100" y1="145" x2="180" y2="260"/>
-                    <line x1="250" y1="145" x2="180" y2="260"/>
+    <div class="topology-box">
 
-                    <line x1="550" y1="145" x2="620" y2="260"/>
-                    <line x1="700" y1="145" x2="620" y2="260"/>
+        <div class="network-map">
 
-                    <line x1="330" y1="575" x2="400" y2="525"/>
-                    <line x1="470" y1="575" x2="400" y2="525"/>
+            <svg class="network-lines"
+                 viewBox="0 0 800 620"
+                 preserveAspectRatio="none">
 
-                    <text x="400" y="292">10.0.12.0/30</text>
-                    <text x="260" y="390">10.0.13.0/30</text>
-                    <text x="540" y="390">10.0.23.0/30</text>
+                <!-- R0 TO R1 -->
+                <line x1="180" y1="310"
+                      x2="620" y2="310"/>
 
-                </svg>
+                <!-- R0 TO R2 -->
+                <line x1="180" y1="310"
+                      x2="400" y2="470"/>
 
+                <!-- R1 TO R2 - RESTRICTED TRAFFIC -->
+                <line id="topology-link-r1-r2"
+                      class="restricted-link"
+                      x1="620" y1="310"
+                      x2="400" y2="470"/>
 
                 <!-- FACULTY PCS -->
+                <line x1="100" y1="145"
+                      x2="180" y2="260"/>
 
-                <div class="pc-node faculty-pc1">
-
-                    <div class="pc-icon">🖥️</div>
-                    <h4>Faculty-PC1</h4>
-                    <p>192.168.30.2</p>
-                    <span class="online">● ONLINE</span>
-
-                </div>
-
-                <div class="pc-node faculty-pc2">
-
-                    <div class="pc-icon">🖥️</div>
-                    <h4>Faculty-PC2</h4>
-                    <p>192.168.30.3</p>
-                    <span class="online">● ONLINE</span>
-
-                </div>
-
+                <line x1="250" y1="145"
+                      x2="180" y2="260"/>
 
                 <!-- ADMIN PCS -->
+                <line x1="550" y1="145"
+                      x2="620" y2="260"/>
 
-                <div class="pc-node admin-pc1">
-
-                    <div class="pc-icon">🖥️</div>
-                    <h4>ADMIN-PC1</h4>
-                    <p>192.168.10.2</p>
-                    <span class="online">● ONLINE</span>
-
-                </div>
-
-                <div class="pc-node admin-pc2">
-
-                    <div class="pc-icon">🖥️</div>
-                    <h4>ADMIN-PC2</h4>
-                    <p>192.168.10.3</p>
-                    <span class="online">● ONLINE</span>
-
-                </div>
-
-
-                <!-- ROUTERS -->
-
-                <div class="packet-router router-r0">
-
-                    <div class="router-icon">R0</div>
-                    <h3>Faculty Router</h3>
-                    <p>192.168.30.1</p>
-                    <span class="online">● ONLINE</span>
-
-                </div>
-
-                <div class="packet-router router-r1">
-
-                    <div class="router-icon">R1</div>
-                    <h3>Admin Router</h3>
-                    <p>192.168.10.1</p>
-                    <span class="online">● ONLINE</span>
-
-                </div>
-
-                <div class="packet-router router-r2">
-
-                    <div class="router-icon">R2</div>
-                    <h3>Lab Router</h3>
-                    <p>192.168.20.1</p>
-                    <span class="online">● ONLINE</span>
-
-                </div>
-
+                <line x1="700" y1="145"
+                      x2="620" y2="260"/>
 
                 <!-- LAB PCS -->
+                <line x1="330" y1="575"
+                      x2="400" y2="525"/>
 
-                <div class="pc-node lab-pc1">
+                <line x1="470" y1="575"
+                      x2="400" y2="525"/>
 
-                    <div class="pc-icon">🖥️</div>
-                    <h4>LAB-PC1</h4>
-                    <p>192.168.20.2</p>
-                    <span class="online">● ONLINE</span>
+                <text x="400" y="292">10.0.12.0/30</text>
+                <text x="260" y="390">10.0.13.0/30</text>
+                <text x="540" y="390">10.0.23.0/30</text>
 
-                </div>
+            </svg>
 
-                <div class="pc-node lab-pc2">
-
-                    <div class="pc-icon">🖥️</div>
-                    <h4>LAB-PC2</h4>
-                    <p>192.168.20.3</p>
-                    <span class="online">● ONLINE</span>
-
-                </div>
-
+            <!-- FACULTY PCS -->
+            <div class="pc-node faculty-pc1">
+                <div class="pc-icon">🖥️</div>
+                <h4>Faculty-PC1</h4>
+                <p>192.168.30.2</p>
+                <span class="online">● ONLINE</span>
             </div>
 
-
-            <div class="topology-legend">
-
-                <span><i class="legend-line"></i> Router-to-Router Link</span>
-                <span class="green-text">● Active Router</span>
-                <span class="green-text">● End Device</span>
-
+            <div class="pc-node faculty-pc2">
+                <div class="pc-icon">🖥️</div>
+                <h4>Faculty-PC2</h4>
+                <p>192.168.30.3</p>
+                <span class="online">● ONLINE</span>
             </div>
 
-            <p class="topology-note">
-                Three interconnected routers connect six computers
-                across Faculty, Administration and Computer Lab networks.
-                OSPF provides alternate routing paths.
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- OSPF MONITORING -->
-
-    <section id="routing">
-
-        <h2>OSPF Routing Monitoring</h2>
-
-        <div class="two-column">
-
-            <div class="panel">
-
-                <h3>Routing Protocol Status</h3>
-
-                <div class="info-row">
-                    <span>Protocol</span>
-                    <strong class="green-text">OSPF</strong>
-                </div>
-
-                <div class="info-row">
-                    <span>Process ID</span>
-                    <strong>1</strong>
-                </div>
-
-                <div class="info-row">
-                    <span>Area</span>
-                    <strong>0 (Backbone)</strong>
-                </div>
-
-                <div class="info-row">
-                    <span>Router Neighbors</span>
-                    <strong>2 on each router</strong>
-                </div>
-
-                <div class="info-row">
-                    <span>Routing Type</span>
-                    <strong>Dynamic / Link State</strong>
-                </div>
-
+            <!-- ADMIN PCS -->
+            <div class="pc-node admin-pc1">
+                <div class="pc-icon">🖥️</div>
+                <h4>ADMIN-PC1</h4>
+                <p>192.168.10.2</p>
+                <span class="online">● ONLINE</span>
             </div>
 
+            <div class="pc-node admin-pc2">
+                <div class="pc-icon">🖥️</div>
+                <h4>ADMIN-PC2</h4>
+                <p>192.168.10.3</p>
+                <span class="online">● ONLINE</span>
+            </div>
 
-            <div class="panel">
+            <!-- ROUTERS -->
+            <div class="packet-router router-r0">
+                <div class="router-icon">R0</div>
+                <h3>Faculty Router</h3>
+                <p>192.168.30.1</p>
+                <span class="online">● ONLINE</span>
+            </div>
 
-                <h3>Department Networks</h3>
+            <div class="packet-router router-r1">
+                <div class="router-icon">R1</div>
+                <h3>Admin Router</h3>
+                <p>192.168.10.1</p>
+                <span class="online">● ONLINE</span>
+            </div>
 
-                <div class="info-row">
-                    <span>Administration</span>
-                    <strong>192.168.10.0/24</strong>
-                </div>
+            <div class="packet-router router-r2">
+                <div class="router-icon">R2</div>
+                <h3>Lab Router</h3>
+                <p>192.168.20.1</p>
+                <span class="online">● ONLINE</span>
+            </div>
 
-                <div class="info-row">
-                    <span>Computer Lab</span>
-                    <strong>192.168.20.0/24</strong>
-                </div>
+            <!-- LAB PCS -->
+            <div class="pc-node lab-pc1">
+                <div class="pc-icon">🖥️</div>
+                <h4>LAB-PC1</h4>
+                <p>192.168.20.2</p>
+                <span class="online">● ONLINE</span>
+            </div>
 
-                <div class="info-row">
-                    <span>Faculty</span>
-                    <strong>192.168.30.0/24</strong>
-                </div>
-
-                <div class="info-row">
-                    <span>Routing Area</span>
-                    <strong>Area 0</strong>
-                </div>
-
+            <div class="pc-node lab-pc2">
+                <div class="pc-icon">🖥️</div>
+                <h4>LAB-PC2</h4>
+                <p>192.168.20.3</p>
+                <span class="online">● ONLINE</span>
             </div>
 
         </div>
 
-    </section>
+        <div class="topology-legend">
+            <span>
+                <i class="legend-line"></i>
+                Active Router Link
+            </span>
 
+            <span class="red-text">
+                <i class="legend-line restricted-legend"></i>
+                ACL-Restricted Traffic
+            </span>
 
-    <!-- SECURITY AND ACL -->
+            <span class="green-text">● Active Router</span>
+            <span class="green-text">● End Device</span>
+        </div>
 
-    <section id="security">
+        <p class="topology-note">
+            Three interconnected routers connect six computers across
+            Faculty, Administration and Computer Lab networks.
+            The R1–R2 path is marked as traffic-restricted in this
+            dashboard demonstration.
+        </p>
 
-        <h2>Security & Access Control</h2>
+    </div>
+</section>
+
+<!-- OSPF -->
+<section id="routing">
+
+    <h2>OSPF Routing Monitoring</h2>
+
+    <div class="two-column">
 
         <div class="panel">
+            <h3>Routing Protocol Status</h3>
 
-            <div class="section-heading">
-                <h3>Extended Access Control List – 100</h3>
-                <span class="online">● ENABLED</span>
+            <div class="info-row">
+                <span>Protocol</span>
+                <strong class="green-text">OSPF</strong>
             </div>
 
+            <div class="info-row">
+                <span>Process ID</span>
+                <strong>1</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Area</span>
+                <strong>0 (Backbone)</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Router Neighbors</span>
+                <strong>2 on each router</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Routing Type</span>
+                <strong>Dynamic / Link State</strong>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Department Networks</h3>
+
+            <div class="info-row">
+                <span>Administration</span>
+                <strong>192.168.10.0/24</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Computer Lab</span>
+                <strong>192.168.20.0/24</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Faculty</span>
+                <strong>192.168.30.0/24</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Routing Area</span>
+                <strong>Area 0</strong>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SECURITY AND ACL -->
+<section id="security">
+
+    <h2>Security & Access Control</h2>
+
+    <div class="panel">
+
+        <div class="section-heading">
+            <h3>Access Control Demonstration</h3>
+            <span class="online">● ENABLED</span>
+        </div>
+
+        <div class="table-wrapper">
             <table>
 
                 <thead>
@@ -337,6 +315,7 @@
                         <th>Source</th>
                         <th>Destination</th>
                         <th>Action</th>
+                        <th>Configuration Status</th>
                     </tr>
                 </thead>
 
@@ -346,490 +325,465 @@
                         <td>192.168.10.2</td>
                         <td>192.168.30.2</td>
                         <td><span class="blocked">DENY</span></td>
+                        <td>
+                            <span class="allowed">
+                                Configured in Packet Tracer
+                            </span>
+                        </td>
                     </tr>
 
                     <tr>
                         <td>Any</td>
                         <td>Any</td>
                         <td><span class="allowed">PERMIT</span></td>
+                        <td>
+                            <span class="allowed">
+                                Configured in Packet Tracer
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>R1 – Administration Router</td>
+                        <td>R2 – Computer Lab Router</td>
+                        <td><span class="blocked">RESTRICTED</span></td>
+                        <td>
+                            <span class="pending">
+                                Cisco ACL configuration pending
+                            </span>
+                        </td>
                     </tr>
 
                 </tbody>
-
             </table>
-
-            <p class="note">
-                ADMIN-PC1 is blocked from accessing the Faculty PC.
-                Other traffic is permitted by the second rule.
-            </p>
-
         </div>
 
-    </section>
+        <p class="note">
+            ACL 100 currently blocks ADMIN-PC1 (192.168.10.2)
+            from accessing Faculty-PC1 (192.168.30.2).
 
+            The R1–R2 traffic restriction is a dashboard demonstration
+            only until its ACL is configured and tested in Packet Tracer.
 
-    <!-- FAILURE RECOVERY -->
+            A traffic restriction is not the same as physically
+            shutting down the router link.
+        </p>
 
-    <section id="recovery">
+    </div>
+</section>
 
-        <h2>Failure Detection & Recovery</h2>
+<!-- FAILURE RECOVERY -->
+<section id="recovery">
 
-        <div class="panel recovery-panel">
+    <h2>Failure Detection & Recovery</h2>
 
-            <div>
+    <div class="panel recovery-panel">
 
-                <h3>Router Link Failure Simulation</h3>
-
-                <p>
-                    Simulate a failure on the Administration–Faculty link
-                    and demonstrate the availability of an alternate path.
-                </p>
-
-                <p id="recovery-status" class="green-text">
-                    ● Primary Link: ACTIVE
-                </p>
-
-                <p class="note">
-                    Dashboard demonstration only. This does not change
-                    the actual Packet Tracer router configuration.
-                </p>
-
-            </div>
-
-            <div class="buttons">
-
-                <button class="danger-btn" onclick="simulateFailure()">
-                    Simulate Link Failure
-                </button>
-
-                <button class="success-btn" onclick="restoreLink()">
-                    Restore Link
-                </button>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- INCIDENT ANALYSIS -->
-
-    <section id="incidents">
-
-        <div class="section-heading">
-            <h2>Network Incident Detection & Analysis</h2>
-            <span class="tag">Incident Management</span>
-        </div>
-
-
-        <div class="incident-overview">
-
-            <div class="incident-card">
-                <span>Current Incident</span>
-                <h2 id="incident-count">0</h2>
-                <small>Total incidents recorded</small>
-            </div>
-
-            <div class="incident-card">
-                <span>Active Incidents</span>
-                <h2 id="active-incidents" class="green-text">0</h2>
-                <small>Currently unresolved</small>
-            </div>
-
-            <div class="incident-card">
-                <span>Resolved Incidents</span>
-                <h2 id="resolved-incidents">0</h2>
-                <small>Successfully restored</small>
-            </div>
-
-        </div>
-
-
-        <div class="panel incident-panel">
-
-            <div class="section-heading">
-
-                <h3>Incident Investigation</h3>
-
-                <span id="incident-badge" class="incident-badge">
-                    NO ACTIVE INCIDENT
-                </span>
-
-            </div>
-
-
-            <div id="no-incident" class="no-incident">
-
-                <div class="incident-icon">✓</div>
-
-                <h3>No Active Network Incidents</h3>
-
-                <p>
-                    The network is operating in its normal demonstration state.
-                    Use the failure simulation to generate an incident.
-                </p>
-
-            </div>
-
-
-            <div id="incident-details" class="incident-details hidden">
-
-                <div class="incident-title">
-
-                    <div>
-                        <span class="small-label">INCIDENT IDENTIFIER</span>
-                        <h2 id="incident-id">NS-0001</h2>
-                    </div>
-
-                    <span id="incident-severity" class="severity-badge">
-                        HIGH
-                    </span>
-
-                </div>
-
-
-                <div class="incident-grid">
-
-                    <div class="incident-info">
-                        <span>Failure Type</span>
-                        <strong id="failure-type">Router Link Failure</strong>
-                    </div>
-
-                    <div class="incident-info">
-                        <span>Affected Link</span>
-                        <strong id="affected-link">R1 ↔ R0</strong>
-                    </div>
-
-                    <div class="incident-info">
-                        <span>Affected Departments</span>
-                        <strong id="affected-departments">Administration & Faculty</strong>
-                    </div>
-
-                    <div class="incident-info">
-                        <span>Detection Time</span>
-                        <strong id="detection-time">--</strong>
-                    </div>
-
-                    <div class="incident-info">
-                        <span>Possible Cause</span>
-                        <strong id="failure-cause">Link unavailable</strong>
-                    </div>
-
-                    <div class="incident-info">
-                        <span>Incident Status</span>
-                        <strong id="incident-status" class="yellow-text">
-                            INVESTIGATING
-                        </strong>
-                    </div>
-
-                </div>
-
-
-                <div class="diagnostic-box">
-
-                    <h3>Diagnostic Analysis</h3>
-
-                    <p id="diagnostic-message">
-                        A connection failure has been simulated.
-                    </p>
-
-                </div>
-
-
-                <div class="alternate-path-box">
-
-                    <h3>Alternative Routing Path</h3>
-
-                    <div class="route-path">
-                        <span>R1</span>
-                        <i>→</i>
-                        <span>R2</span>
-                        <i>→</i>
-                        <span>R0</span>
-                    </div>
-
-                    <p>
-                        OSPF can use the alternate route through the
-                        Computer Lab router when the direct R1–R0
-                        connection is unavailable.
-                    </p>
-
-                </div>
-
-
-                <div id="resolution-message" class="resolution-message hidden">
-                    Incident resolved. Primary link marked as restored
-                    in the dashboard demonstration.
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div class="panel history-panel">
-
-            <div class="section-heading">
-                <h3>Incident History</h3>
-                <span class="tag">Recorded Events</span>
-            </div>
-
-            <div class="table-wrapper">
-
-                <table>
-
-                    <thead>
-                        <tr>
-                            <th>Incident ID</th>
-                            <th>Event</th>
-                            <th>Affected Link</th>
-                            <th>Time</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="incident-history">
-
-                        <tr id="empty-history">
-                            <td colspan="5" class="empty-history">
-                                No incidents recorded yet.
-                            </td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-            <p class="note">
-                Incident records are generated by the dashboard demonstration.
-                They are not automatically collected from Packet Tracer.
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- NETWORK PERFORMANCE MONITORING - NEW -->
-
-    <section id="performance">
-
-        <div class="section-heading">
-            <h2>Network Performance Monitoring</h2>
-            <span class="tag">Performance Analytics</span>
-        </div>
-
-
-        <div class="performance-notice">
-
-            <span>ℹ DEMONSTRATION MODE</span>
+        <div>
+            <h3>Router Link Failure Simulation</h3>
 
             <p>
-                Performance values are simulated for dashboard demonstration.
-                They are not live measurements from Cisco Packet Tracer.
+                Simulate a failure on the Administration–Faculty link
+                and demonstrate the availability of an alternate path.
             </p>
 
-        </div>
-
-
-        <!-- PERFORMANCE CARDS -->
-
-        <div class="performance-grid">
-
-            <div class="performance-card">
-                <span>Network Availability</span>
-                <h2 id="availability">100%</h2>
-                <small>Inter-router link availability</small>
-            </div>
-
-            <div class="performance-card">
-                <span>Average Response Time</span>
-                <h2 id="response-time">18 ms</h2>
-                <small>Simulated network latency</small>
-            </div>
-
-            <div class="performance-card">
-                <span>Active Routers</span>
-                <h2 id="active-routers">3 / 3</h2>
-                <small>Router availability</small>
-            </div>
-
-            <div class="performance-card">
-                <span>Network Uptime</span>
-                <h2 id="uptime">99.9%</h2>
-                <small>Illustrative uptime indicator</small>
-            </div>
-
-        </div>
-
-
-        <!-- ROUTER STATUS -->
-
-        <div class="panel performance-panel">
-
-            <h3>Router Health Status</h3>
-
-            <div class="router-health-grid">
-
-                <div class="health-item">
-
-                    <div class="health-icon">R0</div>
-
-                    <div>
-                        <strong>Faculty Router</strong>
-                        <p id="r0-health" class="green-text">● ONLINE</p>
-                    </div>
-
-                </div>
-
-
-                <div class="health-item">
-
-                    <div class="health-icon">R1</div>
-
-                    <div>
-                        <strong>Administration Router</strong>
-                        <p id="r1-health" class="green-text">● ONLINE</p>
-                    </div>
-
-                </div>
-
-
-                <div class="health-item">
-
-                    <div class="health-icon">R2</div>
-
-                    <div>
-                        <strong>Computer Lab Router</strong>
-                        <p id="r2-health" class="green-text">● ONLINE</p>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- LINK STATUS -->
-
-        <div class="panel performance-panel">
-
-            <h3>Inter-Router Link Availability</h3>
-
-            <div class="link-health-grid">
-
-                <div class="link-item">
-                    <span>R0 ↔ R1</span>
-                    <strong id="link-r0-r1" class="green-text">● ACTIVE</strong>
-                </div>
-
-                <div class="link-item">
-                    <span>R0 ↔ R2</span>
-                    <strong id="link-r0-r2" class="green-text">● ACTIVE</strong>
-                </div>
-
-                <div class="link-item">
-                    <span>R1 ↔ R2</span>
-                    <strong id="link-r1-r2" class="green-text">● ACTIVE</strong>
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- RESPONSE TIME GRAPH -->
-
-        <div class="panel performance-panel">
-
-            <div class="section-heading">
-
-                <h3>Response Time History</h3>
-
-                <span class="tag">Simulated Latency</span>
-
-            </div>
-
-            <div class="performance-chart" id="performance-chart"></div>
-
-            <p class="chart-label">
-                Response time in milliseconds | Values update automatically
+            <p id="recovery-status" class="green-text">
+                ● Primary Link: ACTIVE
             </p>
 
+            <p class="note">
+                Dashboard demonstration only. This does not change
+                the actual Packet Tracer router configuration.
+
+                The R1–R2 ACL restriction is a separate
+                traffic-control demonstration.
+            </p>
         </div>
 
-    </section>
+        <div class="buttons">
+            <button class="danger-btn" onclick="simulateFailure()">
+                Simulate Link Failure
+            </button>
 
+            <button class="success-btn" onclick="restoreLink()">
+                Restore Link
+            </button>
+        </div>
 
-    <!-- ACTIVITY LOGS -->
+    </div>
+</section>
 
-    <section id="logs">
+<!-- INCIDENT ANALYSIS -->
+<section id="incidents">
 
-        <h2>Network Activity Logs</h2>
+    <div class="section-heading">
+        <h2>Network Incident Detection & Analysis</h2>
+        <span class="tag">Incident Management</span>
+    </div>
 
-        <div class="panel">
+    <div class="incident-overview">
 
-            <div class="section-heading">
+        <div class="incident-card">
+            <span>Current Incident</span>
+            <h2 id="incident-count">0</h2>
+            <small>Total incidents recorded</small>
+        </div>
 
-                <h3>Recent Events</h3>
+        <div class="incident-card">
+            <span>Active Incidents</span>
+            <h2 id="active-incidents" class="green-text">0</h2>
+            <small>Currently unresolved</small>
+        </div>
 
-                <button class="clear-btn" onclick="clearLogs()">
-                    Clear Logs
-                </button>
+        <div class="incident-card">
+            <span>Resolved Incidents</span>
+            <h2 id="resolved-incidents">0</h2>
+            <small>Successfully restored</small>
+        </div>
+
+    </div>
+
+    <div class="panel incident-panel">
+
+        <div class="section-heading">
+            <h3>Incident Investigation</h3>
+            <span id="incident-badge" class="incident-badge">
+                NO ACTIVE INCIDENT
+            </span>
+        </div>
+
+        <div id="no-incident" class="no-incident">
+            <div class="incident-icon">✓</div>
+
+            <h3>No Active Network Incidents</h3>
+
+            <p>
+                The network is operating in its normal demonstration
+                state. Use the failure simulation to generate an incident.
+            </p>
+        </div>
+
+        <div id="incident-details" class="incident-details hidden">
+
+            <div class="incident-title">
+                <div>
+                    <span class="small-label">INCIDENT IDENTIFIER</span>
+                    <h2 id="incident-id">NS-0001</h2>
+                </div>
+
+                <span id="incident-severity" class="severity-badge">
+                    HIGH
+                </span>
+            </div>
+
+            <div class="incident-grid">
+
+                <div class="incident-info">
+                    <span>Failure Type</span>
+                    <strong id="failure-type">Router Link Failure</strong>
+                </div>
+
+                <div class="incident-info">
+                    <span>Affected Link</span>
+                    <strong id="affected-link">R1 ↔ R0</strong>
+                </div>
+
+                <div class="incident-info">
+                    <span>Affected Departments</span>
+                    <strong id="affected-departments">
+                        Administration & Faculty
+                    </strong>
+                </div>
+
+                <div class="incident-info">
+                    <span>Detection Time</span>
+                    <strong id="detection-time">--</strong>
+                </div>
+
+                <div class="incident-info">
+                    <span>Possible Cause</span>
+                    <strong id="failure-cause">Link unavailable</strong>
+                </div>
+
+                <div class="incident-info">
+                    <span>Incident Status</span>
+                    <strong id="incident-status" class="yellow-text">
+                        INVESTIGATING
+                    </strong>
+                </div>
 
             </div>
 
+            <div class="diagnostic-box">
+                <h3>Diagnostic Analysis</h3>
+                <p id="diagnostic-message">
+                    A connection failure has been simulated.
+                </p>
+            </div>
 
-            <div id="log-list">
+            <div class="alternate-path-box">
 
-                <div class="log-item">
-                    <span class="log-time">SYSTEM</span>
-                    <span class="green-text">
-                        Network dashboard initialized
-                    </span>
+                <h3>Alternative Routing Path</h3>
+
+                <div class="route-path">
+                    <span>R1</span>
+                    <i>→</i>
+                    <span>R2</span>
+                    <i>→</i>
+                    <span>R0</span>
                 </div>
 
-                <div class="log-item">
-                    <span class="log-time">OSPF</span>
-                    <span class="green-text">
-                        Three-router OSPF topology configured
-                    </span>
-                </div>
+                <p>
+                    This alternate path is available only when R1–R2
+                    forwarding is permitted. If the R1–R2 ACL restriction
+                    is enforced for the same traffic, this alternate
+                    route cannot carry that traffic.
+                </p>
 
-                <div class="log-item">
-                    <span class="log-time">SECURITY</span>
-                    <span class="yellow-text">
-                        Extended ACL 100 enabled
-                    </span>
-                </div>
+            </div>
 
-                <div class="log-item">
-                    <span class="log-time">NETWORK</span>
-                    <span class="green-text">
-                        Six end devices represented in topology
-                    </span>
-                </div>
-
+            <div id="resolution-message" class="resolution-message hidden">
+                Incident resolved. Primary link marked as restored
+                in the dashboard demonstration.
             </div>
 
         </div>
 
-    </section>
+    </div>
 
+    <!-- INCIDENT HISTORY -->
+    <div class="panel history-panel">
 
-    <footer>
-        NETSHIELD © 2026 | Campus Network Monitoring & Security System
-    </footer>
+        <div class="section-heading">
+            <h3>Incident History</h3>
+            <span class="tag">Recorded Events</span>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Incident ID</th>
+                        <th>Event</th>
+                        <th>Affected Link</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="incident-history">
+                    <tr id="empty-history">
+                        <td colspan="5" class="empty-history">
+                            No incidents recorded yet.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+        <p class="note">
+            Incident records are generated by the dashboard demonstration.
+            They are not automatically collected from Packet Tracer.
+        </p>
+
+    </div>
+</section>
+
+<!-- PERFORMANCE MONITORING -->
+<section id="performance">
+
+    <div class="section-heading">
+        <h2>Network Performance Monitoring</h2>
+        <span class="tag">Performance Analytics</span>
+    </div>
+
+    <div class="performance-notice">
+        <span>ℹ DEMONSTRATION MODE</span>
+
+        <p>
+            Performance values are simulated for dashboard demonstration.
+            They are not live measurements from Cisco Packet Tracer.
+        </p>
+    </div>
+
+    <div class="performance-grid">
+
+        <div class="performance-card">
+            <span>Network Availability</span>
+            <h2 id="availability">100%</h2>
+            <small>Illustrative link availability</small>
+        </div>
+
+        <div class="performance-card">
+            <span>Average Response Time</span>
+            <h2 id="response-time">18 ms</h2>
+            <small>Simulated network latency</small>
+        </div>
+
+        <div class="performance-card">
+            <span>Active Routers</span>
+            <h2 id="active-routers">3 / 3</h2>
+            <small>Router availability</small>
+        </div>
+
+        <div class="performance-card">
+            <span>Network Uptime</span>
+            <h2 id="uptime">99.9%</h2>
+            <small>Illustrative uptime indicator</small>
+        </div>
+
+    </div>
+
+    <!-- ROUTER HEALTH -->
+    <div class="panel performance-panel">
+
+        <h3>Router Health Status</h3>
+
+        <div class="router-health-grid">
+
+            <div class="health-item">
+                <div class="health-icon">R0</div>
+                <div>
+                    <strong>Faculty Router</strong>
+                    <p id="r0-health" class="green-text">● ONLINE</p>
+                </div>
+            </div>
+
+            <div class="health-item">
+                <div class="health-icon">R1</div>
+                <div>
+                    <strong>Administration Router</strong>
+                    <p id="r1-health" class="green-text">● ONLINE</p>
+                </div>
+            </div>
+
+            <div class="health-item">
+                <div class="health-icon">R2</div>
+                <div>
+                    <strong>Computer Lab Router</strong>
+                    <p id="r2-health" class="green-text">● ONLINE</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- LINK STATUS -->
+    <div class="panel performance-panel">
+
+        <h3>Inter-Router Link & Traffic Status</h3>
+
+        <div class="link-health-grid">
+
+            <div class="link-item">
+                <span>R0 ↔ R1</span>
+                <strong id="link-r0-r1" class="green-text">
+                    ● ACTIVE
+                </strong>
+            </div>
+
+            <div class="link-item">
+                <span>R0 ↔ R2</span>
+                <strong id="link-r0-r2" class="green-text">
+                    ● ACTIVE
+                </strong>
+            </div>
+
+            <div class="link-item">
+                <span>R1 ↔ R2</span>
+                <strong id="link-r1-r2" class="red-text">
+                    ● ACL RESTRICTED
+                </strong>
+                <small class="pending">
+                    Traffic restriction shown in demo
+                </small>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- RESPONSE TIME CHART -->
+    <div class="panel performance-panel">
+
+        <div class="section-heading">
+            <h3>Response Time History</h3>
+            <span class="tag">Simulated Latency</span>
+        </div>
+
+        <div class="performance-chart" id="performance-chart"></div>
+
+        <p class="chart-label">
+            Response time in milliseconds | Values update automatically
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ACTIVITY LOGS -->
+<section id="logs">
+
+    <h2>Network Activity Logs</h2>
+
+    <div class="panel">
+
+        <div class="section-heading">
+            <h3>Recent Events</h3>
+            <button class="clear-btn" onclick="clearLogs()">
+                Clear Logs
+            </button>
+        </div>
+
+        <div id="log-list">
+
+            <div class="log-item">
+                <span class="log-time">SYSTEM</span>
+                <span class="green-text">
+                    Network dashboard initialized
+                </span>
+            </div>
+
+            <div class="log-item">
+                <span class="log-time">OSPF</span>
+                <span class="green-text">
+                    Three-router OSPF topology configured
+                </span>
+            </div>
+
+            <div class="log-item">
+                <span class="log-time">SECURITY</span>
+                <span class="yellow-text">
+                    Extended ACL 100 enabled
+                </span>
+            </div>
+
+            <div class="log-item">
+                <span class="log-time">NETWORK</span>
+                <span class="green-text">
+                    Six end devices represented in topology
+                </span>
+            </div>
+
+            <div class="log-item">
+                <span class="log-time">SECURITY</span>
+                <span class="red-text">
+                    R1–R2 traffic restriction displayed in demo mode
+                </span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    NETSHIELD © 2026 | Campus Network Monitoring & Security System
+</footer>
 
 </main>
 
-
-<!-- DEVICE DETAILS POPUP -->
-
+<!-- DEVICE POPUP -->
 <div id="deviceModal" class="device-modal">
 
     <div class="device-modal-content">
@@ -841,9 +795,7 @@
         <div id="deviceDetails"></div>
 
     </div>
-
 </div>
-
 
 <script src="script.js"></script>
 

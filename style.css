@@ -128,8 +128,6 @@ header p {
     font-weight: bold;
 }
 
-/* SECTIONS */
-
 section {
     margin-bottom: 40px;
     scroll-margin-top: 25px;
@@ -193,7 +191,7 @@ section > h2,
     font-size: 11px;
 }
 
-/* COLORS */
+/* STATUS COLORS */
 
 .green-text {
     color: #4ade80 !important;
@@ -220,6 +218,7 @@ section > h2,
     border-radius: 5px;
     font-size: 11px;
     font-weight: bold;
+    white-space: nowrap;
 }
 
 .allowed {
@@ -229,9 +228,15 @@ section > h2,
     border-radius: 5px;
     font-size: 11px;
     font-weight: bold;
+    white-space: nowrap;
 }
 
-/* TOPOLOGY */
+.pending {
+    color: #facc15;
+    font-size: 11px;
+}
+
+/* NETWORK TOPOLOGY */
 
 .topology-box {
     background: #111c30;
@@ -271,7 +276,15 @@ section > h2,
     font-weight: bold;
 }
 
-/* ROUTER NODES */
+/* R1-R2 ACL RESTRICTION DISPLAY */
+
+.network-lines .restricted-link {
+    stroke: #fb7185;
+    stroke-width: 4;
+    stroke-dasharray: 10 8;
+}
+
+/* ROUTERS */
 
 .packet-router {
     position: absolute;
@@ -312,8 +325,6 @@ section > h2,
     margin: 7px 0;
 }
 
-/* ROUTER POSITIONS */
-
 .router-r0 {
     left: calc(22.5% - 75px);
     top: 260px;
@@ -329,7 +340,7 @@ section > h2,
     top: 420px;
 }
 
-/* COMPUTER NODES */
+/* PCS */
 
 .pc-node {
     position: absolute;
@@ -343,12 +354,6 @@ section > h2,
     box-shadow: 0 0 15px rgba(34, 197, 94, 0.10);
     transition: 0.3s;
     cursor: pointer;
-}
-
-.pc-node:hover,
-.packet-router:hover {
-    transform: scale(1.05);
-    border-color: #38bdf8;
 }
 
 .pc-icon {
@@ -365,6 +370,12 @@ section > h2,
     font-size: 10px;
     color: #38bdf8;
     margin: 5px 0;
+}
+
+.pc-node:hover,
+.packet-router:hover {
+    transform: scale(1.05);
+    border-color: #38bdf8;
 }
 
 /* PC POSITIONS */
@@ -420,6 +431,12 @@ section > h2,
     margin-right: 5px;
 }
 
+.restricted-legend {
+    height: 0;
+    background: transparent;
+    border-top: 3px dashed #fb7185;
+}
+
 .topology-note {
     text-align: center;
     color: #94a3b8;
@@ -465,7 +482,7 @@ section > h2,
     font-size: 12px;
 }
 
-/* ACL TABLE */
+/* TABLES */
 
 table {
     width: 100%;
@@ -492,6 +509,11 @@ td {
     font-size: 12px;
     margin-top: 20px;
     line-height: 1.7;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
 }
 
 /* FAILURE RECOVERY */
@@ -754,20 +776,13 @@ button {
     line-height: 1.6;
 }
 
-.table-wrapper {
-    width: 100%;
-    overflow-x: auto;
-}
-
 .empty-history {
     text-align: center;
     color: #64748b;
     padding: 25px;
 }
 
-/* ==================================
-   NETWORK PERFORMANCE MONITORING
-================================== */
+/* PERFORMANCE MONITORING */
 
 .performance-notice {
     background: #172c46;
@@ -830,6 +845,8 @@ button {
     margin-bottom: 20px;
 }
 
+/* ROUTER HEALTH */
+
 .router-health-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -864,6 +881,8 @@ button {
     font-weight: bold;
 }
 
+/* LINK HEALTH */
+
 .link-health-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -877,7 +896,7 @@ button {
     padding: 18px;
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 12px;
 }
 
 .link-item span {
@@ -907,11 +926,7 @@ button {
     flex: 1;
     max-width: 65px;
     min-height: 20px;
-    background: linear-gradient(
-        to top,
-        #075985,
-        #38bdf8
-    );
+    background: linear-gradient(to top, #075985, #38bdf8);
     border-radius: 7px 7px 0 0;
     position: relative;
     transition: height 0.5s ease;
@@ -951,7 +966,7 @@ button {
     font-weight: bold;
 }
 
-/* DEVICE DETAILS POPUP */
+/* DEVICE POPUP */
 
 .device-modal {
     display: none;
@@ -1006,7 +1021,6 @@ button {
 }
 
 @keyframes popupAnimation {
-
     from {
         opacity: 0;
         transform: scale(0.9);
@@ -1016,7 +1030,6 @@ button {
         opacity: 1;
         transform: scale(1);
     }
-
 }
 
 /* FOOTER */
@@ -1056,7 +1069,6 @@ footer {
     .link-health-grid {
         grid-template-columns: 1fr;
     }
-
 }
 
 @media(max-width: 650px) {
@@ -1126,5 +1138,4 @@ footer {
     .performance-grid {
         grid-template-columns: 1fr;
     }
-
 }
