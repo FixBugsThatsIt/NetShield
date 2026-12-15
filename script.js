@@ -1,60 +1,84 @@
-// ==================================
+// ==========================================
+// NETSHIELD NETWORK MONITORING SYSTEM
+// ==========================================
+
+
+// ==========================================
 // DISPLAY CURRENT TIME
-// ==================================
+// ==========================================
 
 function updateClock() {
-    const clock = document.getElementById("clock");
 
-    if (clock) {
-        clock.textContent = new Date().toLocaleTimeString();
-    }
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString();
+
 }
 
 setInterval(updateClock, 1000);
 updateClock();
 
 
-// ==================================
+// ==========================================
 // ACTIVITY LOGS
-// ==================================
+// ==========================================
 
 function addLog(type, message, color = "green-text") {
+
     const logList = document.getElementById("log-list");
 
-    if (!logList) return;
+    const log = document.createElement("div");
 
-    const item = document.createElement("div");
-    item.className = "log-item";
+    log.className = "log-item";
+
+    const time = new Date().toLocaleTimeString();
 
     const timeElement = document.createElement("span");
     timeElement.className = "log-time";
-    timeElement.textContent = new Date().toLocaleTimeString();
+    timeElement.textContent = time;
 
     const messageElement = document.createElement("span");
     messageElement.className = color;
     messageElement.textContent = type + ": " + message;
 
-    item.append(timeElement, messageElement);
-    logList.prepend(item);
+    log.appendChild(timeElement);
+    log.appendChild(messageElement);
+
+    logList.prepend(log);
+
 }
 
 
-// ==================================
-// INCIDENT MANAGEMENT
-// ==================================
+// ==========================================
+// INCIDENT MANAGEMENT VARIABLES
+// ==========================================
 
 let incidentCounter = 0;
+
 let activeIncident = null;
+
 let totalIncidents = 0;
+
 let resolvedIncidents = 0;
 
+let incidentRecords = [];
+
 let failedLinks = {
+
     "R1-R0": false,
     "R0-R2": false,
     "R1-R2": false
+
 };
 
+
+// ==========================================
+// LINK INFORMATION
+// ==========================================
+
 const linkInformation = {
+
     "R1-R0": {
         name: "R1 ↔ R0",
         departments: "Administration & Faculty"
@@ -69,12 +93,13 @@ const linkInformation = {
         name: "R1 ↔ R2",
         departments: "Administration & Computer Lab"
     }
+
 };
 
 
-// ==================================
+// ==========================================
 // INCIDENT COUNTERS
-// ==================================
+// ==========================================
 
 function updateIncidentCounters() {
 
@@ -86,80 +111,96 @@ function updateIncidentCounters() {
 
     document.getElementById("resolved-incidents").textContent =
         resolvedIncidents;
+
 }
 
+
+// ==========================================
+// CURRENT TIME
+// ==========================================
 
 function getCurrentTime() {
-    return new Date().toLocaleTimeString();
+
+    return new Date().toLocaleString();
+
 }
 
 
-// ==================================
-// TOPOLOGY LINK STATUS
-// ==================================
+// ==========================================
+// UPDATE TOPOLOGY LINK
+// ==========================================
 
 function updateTopologyLink(linkID) {
 
-    if (linkID !== "R1-R2") return;
+    if (linkID !== "R1-R2") {
+        return;
+    }
 
-    const line =
-        document.getElementById("topology-link-r1-r2");
+    const link = document.getElementById(
+        "topology-link-r1-r2"
+    );
 
-    if (!line) return;
+    if (!link) return;
 
     if (failedLinks[linkID]) {
 
-        line.style.stroke = "#ff4545";
-        line.style.strokeWidth = "5";
-        line.style.strokeDasharray = "10 8";
+        link.style.stroke = "#fb7185";
+        link.style.strokeDasharray = "10 8";
+        link.style.strokeWidth = "5";
 
     } else {
 
-        line.style.stroke = "";
-        line.style.strokeWidth = "";
-        line.style.strokeDasharray = "";
+        link.style.stroke = "#fb7185";
+        link.style.strokeDasharray = "10 8";
+        link.style.strokeWidth = "4";
 
-        line.classList.add("restricted-link");
     }
+
 }
 
 
-// ==================================
+// ==========================================
 // CREATE INCIDENT
-// ==================================
+// ==========================================
 
 function createIncident(linkID) {
 
     if (activeIncident) {
-        alert("An active incident already exists. Restore the link first.");
         return;
     }
 
     incidentCounter++;
+
     totalIncidents++;
+
+    const info = linkInformation[linkID];
 
     const incidentID =
         "NS-" + String(incidentCounter).padStart(4, "0");
 
-    const time = getCurrentTime();
-
-    const information = linkInformation[linkID];
+    const detectionTime = getCurrentTime();
 
     activeIncident = {
+
         id: incidentID,
-        event: "Router Link Failure",
-        link: information.name,
-        linkID: linkID,
-        time: time,
+        link: linkID,
+        linkName: info.name,
+        departments: info.departments,
+        detectionTime: detectionTime,
         status: "ACTIVE"
+
     };
 
+    incidentRecords.push({
 
-    document.getElementById("incident-badge").textContent =
-        "● ACTIVE INCIDENT";
+        id: incidentID,
+        event: "Link Failure Detected",
+        link: info.name,
+        time: detectionTime,
+        status: "ACTIVE",
+        resolutionTime: ""
 
-    document.getElementById("incident-badge")
-        .classList.add("active-incident");
+    });
 
     document.getElementById("no-incident")
         .classList.add("hidden");
@@ -167,65 +208,50 @@ function createIncident(linkID) {
     document.getElementById("incident-details")
         .classList.remove("hidden");
 
+    document.getElementById("incident-badge")
+        .textContent = "ACTIVE INCIDENT";
 
-    document.getElementById("incident-id").textContent =
-        incidentID;
+    document.getElementById("incident-badge")
+        .classList.add("active-incident");
 
-    document.getElementById("incident-severity").textContent =
-        "HIGH";
+    document.getElementById("incident-id")
+        .textContent = incidentID;
 
-    document.getElementById("failure-type").textContent =
-        "Router-to-Router Link Failure";
+    document.getElementById("incident-severity")
+        .textContent = "HIGH";
 
-    document.getElementById("affected-link").textContent =
-        information.name;
+    document.getElementById("failure-type")
+        .textContent = "Router Link Failure";
 
-    document.getElementById("affected-departments").textContent =
-        information.departments;
+    document.getElementById("affected-link")
+        .textContent = info.name;
 
-    document.getElementById("detection-time").textContent =
-        time;
+    document.getElementById("affected-departments")
+        .textContent = info.departments;
 
-    document.getElementById("failure-cause").textContent =
-        "Simulated link interruption";
+    document.getElementById("detection-time")
+        .textContent = detectionTime;
 
-    document.getElementById("incident-status").textContent =
-        "INVESTIGATING";
+    document.getElementById("failure-cause")
+        .textContent = "Inter-router connection unavailable";
 
-    document.getElementById("incident-status").className =
-        "yellow-text";
+    document.getElementById("incident-status")
+        .textContent = "INVESTIGATING";
 
-
-    let diagnostic = "";
-
-    if (linkID === "R1-R2") {
-
-        diagnostic =
-            "The Administration–Computer Lab connection (10.0.23.0/30) has been marked as failed in this dashboard demonstration. R1 and R2 can potentially communicate through R0 if the remaining links and routing are operational.";
-
-    } else if (linkID === "R0-R2") {
-
-        diagnostic =
-            "The Faculty–Computer Lab connection has been marked as failed. Communication may use the R0–R1–R2 path if forwarding is permitted.";
-
-    } else {
-
-        diagnostic =
-            "The Administration–Faculty connection has been marked as failed. Communication may use the R1–R2–R0 path only if R1–R2 forwarding is permitted.";
-    }
-
-    document.getElementById("diagnostic-message").textContent =
-        diagnostic;
+    document.getElementById("diagnostic-message")
+        .textContent =
+        "The dashboard has detected a simulated link failure on " +
+        info.name +
+        ". Network connectivity between the affected departments may be disrupted.";
 
     document.getElementById("resolution-message")
         .classList.add("hidden");
 
-
     addIncidentHistory(
         incidentID,
-        "Link Failure",
-        information.name,
-        time,
+        "Link Failure Detected",
+        info.name,
+        detectionTime,
         "ACTIVE"
     );
 
@@ -233,141 +259,179 @@ function createIncident(linkID) {
 
     addLog(
         "INCIDENT",
-        incidentID + " created. " +
-        information.name + " link failure simulated.",
-        "yellow-text"
+        incidentID + " detected on " + info.name,
+        "red-text"
     );
+
 }
 
 
-// ==================================
+// ==========================================
 // INCIDENT HISTORY
-// ==================================
+// ==========================================
 
 function addIncidentHistory(id, event, link, time, status) {
 
-    const history =
-        document.getElementById("incident-history");
+    const history = document.getElementById("incident-history");
 
-    const emptyRow =
-        document.getElementById("empty-history");
+    const emptyRow = document.getElementById("empty-history");
 
     if (emptyRow) {
         emptyRow.remove();
     }
 
     const row = document.createElement("tr");
-    row.id = "history-" + id;
 
-    const statusClass =
-        status === "ACTIVE" ? "blocked" : "allowed";
+    const values = [id, event, link, time, status];
 
-    row.innerHTML = `
-        <td>${id}</td>
-        <td>${event}</td>
-        <td>${link}</td>
-        <td>${time}</td>
-        <td><span class="${statusClass}">${status}</span></td>
-    `;
+    values.forEach(function(value, index) {
 
-    history.prepend(row);
+        const cell = document.createElement("td");
+
+        cell.textContent = value;
+
+        if (index === 4) {
+
+            cell.className =
+                status === "ACTIVE"
+                    ? "red-text"
+                    : "green-text";
+
+        }
+
+        row.appendChild(cell);
+
+    });
+
+    history.appendChild(row);
+
 }
 
+
+// ==========================================
+// UPDATE HISTORY STATUS
+// ==========================================
 
 function updateHistoryStatus(id) {
 
-    const row =
-        document.getElementById("history-" + id);
+    const record = incidentRecords.find(
+        incident => incident.id === id
+    );
 
-    if (!row) return;
+    if (!record) return;
 
-    row.querySelector("td:last-child").innerHTML =
-        '<span class="allowed">RESOLVED</span>';
+    record.status = "RESOLVED";
+
+    record.resolutionTime = getCurrentTime();
+
+    const history = document.getElementById("incident-history");
+
+    const rows = history.querySelectorAll("tr");
+
+    rows.forEach(function(row) {
+
+        if (row.cells.length > 0 &&
+            row.cells[0].textContent === id) {
+
+            row.cells[4].textContent = "RESOLVED";
+
+            row.cells[4].className = "green-text";
+
+        }
+
+    });
+
 }
 
 
-// ==================================
-// FAILURE SIMULATION
-// ==================================
+// ==========================================
+// SIMULATE NETWORK FAILURE
+// ==========================================
 
 function simulateFailure() {
 
     if (activeIncident) {
-        alert("An incident is already active. Restore the link first.");
+
+        alert(
+            "An incident is already active. Restore the current link first."
+        );
+
         return;
+
     }
 
     const choice = prompt(
-        "SELECT ROUTER LINK TO TEST:\n\n" +
-        "1 - R1 ↔ R0 (Administration - Faculty)\n" +
-        "2 - R0 ↔ R2 (Faculty - Computer Lab)\n" +
-        "3 - R1 ↔ R2 (Administration - Computer Lab)\n\n" +
-        "Enter 1, 2 or 3:"
+
+        "Select a router link to fail:\n\n" +
+        "1. R1 ↔ R0 (Administration - Faculty)\n" +
+        "2. R0 ↔ R2 (Faculty - Computer Lab)\n" +
+        "3. R1 ↔ R2 (Administration - Computer Lab)"
+
     );
 
-    if (choice === null) return;
+    const linkOptions = {
 
-    const selectedLinks = {
         "1": "R1-R0",
         "2": "R0-R2",
         "3": "R1-R2"
+
     };
 
-    const selectedLink = selectedLinks[choice.trim()];
+    const linkID = linkOptions[choice];
 
-    if (!selectedLink) {
-        alert("Invalid selection. Please enter 1, 2 or 3.");
+    if (!linkID) {
+
+        alert("Invalid selection.");
+
         return;
+
     }
 
-    failedLinks[selectedLink] = true;
+    failedLinks[linkID] = true;
 
-    updateTopologyLink(selectedLink);
+    updateTopologyLink(linkID);
 
-    const information = linkInformation[selectedLink];
+    document.getElementById("recovery-status").textContent =
+        "● LINK FAILURE DETECTED: " +
+        linkInformation[linkID].name;
 
-    const status =
-        document.getElementById("recovery-status");
+    document.getElementById("recovery-status").className =
+        "red-text";
 
-    status.textContent =
-        "● " + information.name + " LINK FAILED";
-
-    status.className = "red-text";
-
-    createIncident(selectedLink);
+    createIncident(linkID);
 
     updatePerformanceMonitoring();
+
 }
 
 
-// ==================================
-// RESTORE LINK
-// ==================================
+// ==========================================
+// RESTORE NETWORK LINK
+// ==========================================
 
 function restoreLink() {
 
     if (!activeIncident) {
-        alert("There is no active incident to resolve.");
+
+        alert("No active incident to restore.");
+
         return;
+
     }
 
-    const resolvedID = activeIncident.id;
-    const linkID = activeIncident.linkID;
+    const linkID = activeIncident.link;
 
-    const information = linkInformation[linkID];
+    const incidentID = activeIncident.id;
 
     failedLinks[linkID] = false;
 
     updateTopologyLink(linkID);
 
-    const status =
-        document.getElementById("recovery-status");
+    document.getElementById("recovery-status").textContent =
+        "● PRIMARY LINK RESTORED";
 
-    status.textContent =
-        "● " + information.name + " LINK RESTORED";
-
-    status.className = "green-text";
-
+    document.getElementById("recovery-status").className =
+        "green-text";
 
     document.getElementById("incident-status").textContent =
         "RESOLVED";
@@ -375,26 +439,20 @@ function restoreLink() {
     document.getElementById("incident-status").className =
         "green-text";
 
+    document.getElementById("incident-badge").textContent =
+        "INCIDENT RESOLVED";
 
-    const badge =
-        document.getElementById("incident-badge");
-
-    badge.textContent = "● INCIDENT RESOLVED";
-
-    badge.classList.remove("active-incident");
-
-
-    document.getElementById("diagnostic-message").textContent =
-        information.name +
-        " has been marked as restored in the dashboard demonstration. " +
-        "In Packet Tracer, restore the corresponding router interface separately using no shutdown.";
-
+    document.getElementById("incident-badge")
+        .classList.remove("active-incident");
 
     document.getElementById("resolution-message")
         .classList.remove("hidden");
 
+    document.getElementById("resolution-message").textContent =
+        "The simulated link has been restored successfully. " +
+        "The incident has been marked as resolved.";
 
-    updateHistoryStatus(resolvedID);
+    updateHistoryStatus(incidentID);
 
     resolvedIncidents++;
 
@@ -402,21 +460,21 @@ function restoreLink() {
 
     updateIncidentCounters();
 
-
     addLog(
         "RECOVERY",
-        resolvedID + " resolved. " +
-        information.name + " link restored.",
+        incidentID + " resolved. Link " +
+        linkInformation[linkID].name + " restored.",
         "green-text"
     );
 
     updatePerformanceMonitoring();
+
 }
 
 
-// ==================================
+// ==========================================
 // CLEAR ACTIVITY LOGS
-// ==================================
+// ==========================================
 
 function clearLogs() {
 
@@ -425,25 +483,27 @@ function clearLogs() {
     addLog(
         "SYSTEM",
         "Activity logs cleared.",
-        "green-text"
+        "yellow-text"
     );
+
 }
 
 
-// ==================================
-// NAVIGATION HIGHLIGHT
-// ==================================
+// ==========================================
+// NAVIGATION ACTIVE LINK
+// ==========================================
 
-const navLinks =
-    document.querySelectorAll(".nav-link");
+const navLinks = document.querySelectorAll(".nav-link");
 
-navLinks.forEach(link => {
+navLinks.forEach(function(link) {
 
-    link.addEventListener("click", function () {
+    link.addEventListener("click", function() {
 
-        navLinks.forEach(item =>
-            item.classList.remove("active")
-        );
+        navLinks.forEach(function(item) {
+
+            item.classList.remove("active");
+
+        });
 
         this.classList.add("active");
 
@@ -452,82 +512,164 @@ navLinks.forEach(link => {
 });
 
 
-// ==================================
-// INTERACTIVE DEVICE INFORMATION
-// ==================================
-
-const deviceModal =
-    document.getElementById("deviceModal");
-
-const deviceTitle =
-    document.getElementById("deviceTitle");
-
-const deviceDetails =
-    document.getElementById("deviceDetails");
-
-const closeModal =
-    document.getElementById("closeModal");
-
-
-// ==================================
-// ROUTER DETAILS
-// ==================================
+// ==========================================
+// DEVICE INFORMATION
+// ==========================================
 
 const routerData = {
 
     R0: {
+
         name: "Faculty Router",
-        ip: "192.168.30.1",
-        department: "Faculty",
-        neighbors: "R1 and R2",
+
+        gateway: "192.168.30.1",
+
+        network: "192.168.30.0/24",
+
         protocol: "OSPF",
-        network: "192.168.30.0/24"
+
+        area: "Area 0",
+
+        neighbors: "R1 and R2",
+
+        interfaces: [
+
+            {
+                name: "GigabitEthernet 0/0",
+                ip: "10.0.12.1/30",
+                connection: "R1 - Administration Router"
+            },
+
+            {
+                name: "GigabitEthernet 0/1",
+                ip: "10.0.13.1/30",
+                connection: "R2 - Lab Router"
+            },
+
+            {
+                name: "GigabitEthernet 0/2",
+                ip: "192.168.30.1/24",
+                connection: "Faculty LAN"
+            }
+
+        ]
+
     },
 
     R1: {
+
         name: "Administration Router",
-        ip: "192.168.10.1",
-        department: "Administration",
-        neighbors: "R0 and R2",
+
+        gateway: "192.168.10.1",
+
+        network: "192.168.10.0/24",
+
         protocol: "OSPF",
-        network: "192.168.10.0/24"
+
+        area: "Area 0",
+
+        neighbors: "R0 and R2",
+
+        interfaces: [
+
+            {
+                name: "GigabitEthernet 0/0",
+                ip: "10.0.12.2/30",
+                connection: "R0 - Faculty Router"
+            },
+
+            {
+                name: "GigabitEthernet 0/1",
+                ip: "10.0.23.1/30",
+                connection: "R2 - Lab Router"
+            },
+
+            {
+                name: "GigabitEthernet 0/2",
+                ip: "192.168.10.1/24",
+                connection: "Administration LAN"
+            }
+
+        ]
+
     },
 
     R2: {
+
         name: "Computer Lab Router",
-        ip: "192.168.20.1",
-        department: "Computer Lab",
-        neighbors: "R0 and R1",
+
+        gateway: "192.168.20.1",
+
+        network: "192.168.20.0/24",
+
         protocol: "OSPF",
-        network: "192.168.20.0/24"
+
+        area: "Area 0",
+
+        neighbors: "R0 and R1",
+
+        interfaces: [
+
+            {
+                name: "GigabitEthernet 0/0",
+                ip: "10.0.13.2/30",
+                connection: "R0 - Faculty Router"
+            },
+
+            {
+                name: "GigabitEthernet 0/1",
+                ip: "10.0.23.2/30",
+                connection: "R1 - Administration Router"
+            },
+
+            {
+                name: "GigabitEthernet 0/2",
+                ip: "192.168.20.1/24",
+                connection: "Computer Lab LAN"
+            }
+
+        ]
+
     }
 
 };
 
 
-// ==================================
+// ==========================================
+// DEVICE POPUP
+// ==========================================
+
+const deviceModal = document.getElementById("deviceModal");
+
+const deviceTitle = document.getElementById("deviceTitle");
+
+const deviceDetails = document.getElementById("deviceDetails");
+
+const closeModal = document.getElementById("closeModal");
+
+
+// ==========================================
 // OPEN DEVICE POPUP
-// ==================================
+// ==========================================
 
 function openDevicePopup(title, details) {
-
-    if (!deviceModal) return;
 
     deviceTitle.textContent = title;
 
     deviceDetails.innerHTML = details;
 
     deviceModal.style.display = "flex";
+
 }
 
 
-// ==================================
-// ROUTER CLICK EVENT
-// ==================================
+// ==========================================
+// ROUTER CLICK DETAILS
+// ==========================================
 
-document.querySelectorAll(".packet-router").forEach(router => {
+document.querySelectorAll(".packet-router").forEach(function(router) {
 
-    router.addEventListener("click", function () {
+    router.addEventListener("click", function() {
 
         const routerID =
             this.querySelector(".router-icon").textContent.trim();
@@ -536,62 +678,126 @@ document.querySelectorAll(".packet-router").forEach(router => {
 
         if (!data) return;
 
-        openDevicePopup(data.name, `
+        let details = "";
 
-            <p><strong>Router ID:</strong> ${routerID}</p>
+        details += `
+            <div class="device-detail-row">
+                <span>Router ID</span>
+                <strong>${routerID}</strong>
+            </div>
 
-            <p><strong>Department:</strong> ${data.department}</p>
+            <div class="device-detail-row">
+                <span>Department</span>
+                <strong>${data.name}</strong>
+            </div>
 
-            <p><strong>Gateway IP:</strong> ${data.ip}</p>
+            <div class="device-detail-row">
+                <span>LAN Gateway</span>
+                <strong>${data.gateway}</strong>
+            </div>
 
-            <p><strong>Network:</strong> ${data.network}</p>
+            <div class="device-detail-row">
+                <span>LAN Network</span>
+                <strong>${data.network}</strong>
+            </div>
 
-            <p><strong>Routing Protocol:</strong> ${data.protocol}</p>
+            <div class="device-detail-row">
+                <span>Routing Protocol</span>
+                <strong>${data.protocol}</strong>
+            </div>
 
-            <p><strong>OSPF Neighbors:</strong> ${data.neighbors}</p>
+            <div class="device-detail-row">
+                <span>OSPF Area</span>
+                <strong>${data.area}</strong>
+            </div>
 
-            <p class="green-text">
-                ● Represented in network simulation
-            </p>
+            <div class="device-detail-row">
+                <span>OSPF Neighbors</span>
+                <strong>${data.neighbors}</strong>
+            </div>
 
-        `);
+            <h3 class="device-section-title">
+                Interface Information
+            </h3>
+
+            <div class="table-wrapper">
+                <table class="interface-table">
+                    <thead>
+                        <tr>
+                            <th>Interface</th>
+                            <th>IP Address</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        `;
+
+        data.interfaces.forEach(function(interfaceData) {
+
+            details += `
+                <tr>
+                    <td>${interfaceData.name}</td>
+                    <td>${interfaceData.ip}</td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        Connected to: ${interfaceData.connection}
+                    </td>
+                </tr>
+            `;
+
+        });
+
+        details += `
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+        openDevicePopup(
+            routerID + " - " + data.name,
+            details
+        );
 
     });
 
 });
 
 
-// ==================================
-// PC CLICK EVENT
-// ==================================
+// ==========================================
+// PC CLICK DETAILS
+// ==========================================
 
-document.querySelectorAll(".pc-node").forEach(pc => {
+document.querySelectorAll(".pc-node").forEach(function(pc) {
 
-    pc.addEventListener("click", function () {
+    pc.addEventListener("click", function() {
 
-        const name =
-            this.querySelector("h4").textContent.trim();
+        const name = this.querySelector("h4").textContent;
 
-        const ip =
-            this.querySelector("p").textContent.trim();
+        const ip = this.querySelector("p").textContent;
 
-        let department;
-        let gateway;
-        let network;
+        let department = "";
 
-        if (name.includes("Faculty")) {
+        let gateway = "";
+
+        let network = "";
+
+        if (ip.startsWith("192.168.30")) {
 
             department = "Faculty";
             gateway = "192.168.30.1";
             network = "192.168.30.0/24";
 
-        } else if (name.includes("ADMIN")) {
+        }
+
+        else if (ip.startsWith("192.168.10")) {
 
             department = "Administration";
             gateway = "192.168.10.1";
             network = "192.168.10.0/24";
 
-        } else {
+        }
+
+        else {
 
             department = "Computer Lab";
             gateway = "192.168.20.1";
@@ -599,96 +805,407 @@ document.querySelectorAll(".pc-node").forEach(pc => {
 
         }
 
-        openDevicePopup(name, `
+        const details = `
 
-            <p><strong>Device Type:</strong> End User PC</p>
+            <div class="device-detail-row">
+                <span>Device Name</span>
+                <strong>${name}</strong>
+            </div>
 
-            <p><strong>Department:</strong> ${department}</p>
+            <div class="device-detail-row">
+                <span>Department</span>
+                <strong>${department}</strong>
+            </div>
 
-            <p><strong>IP Address:</strong> ${ip}</p>
+            <div class="device-detail-row">
+                <span>IP Address</span>
+                <strong>${ip}</strong>
+            </div>
 
-            <p><strong>Default Gateway:</strong> ${gateway}</p>
+            <div class="device-detail-row">
+                <span>Default Gateway</span>
+                <strong>${gateway}</strong>
+            </div>
 
-            <p><strong>Network:</strong> ${network}</p>
+            <div class="device-detail-row">
+                <span>Network</span>
+                <strong>${network}</strong>
+            </div>
 
-            <p><strong>Connection:</strong> Department LAN</p>
+            <div class="device-detail-row">
+                <span>Connection Status</span>
+                <strong class="interface-status">ONLINE</strong>
+            </div>
 
-            <p class="green-text">
-                ● Represented as online in demo
-            </p>
+        `;
 
-        `);
+        openDevicePopup(name + " Details", details);
 
     });
 
 });
 
 
-// ==================================
+// ==========================================
 // CLOSE DEVICE POPUP
-// ==================================
+// ==========================================
 
-if (closeModal) {
+closeModal.onclick = function() {
 
-    closeModal.addEventListener("click", () => {
+    deviceModal.style.display = "none";
+
+};
+
+window.addEventListener("click", function(event) {
+
+    if (event.target === deviceModal) {
+
         deviceModal.style.display = "none";
-    });
 
-}
+    }
 
-if (deviceModal) {
+});
 
-    deviceModal.addEventListener("click", event => {
+document.addEventListener("keydown", function(event) {
 
-        if (event.target === deviceModal) {
-            deviceModal.style.display = "none";
-        }
+    if (event.key === "Escape") {
 
-    });
-
-}
-
-document.addEventListener("keydown", event => {
-
-    if (event.key === "Escape" && deviceModal) {
         deviceModal.style.display = "none";
+
     }
 
 });
 
 
-// ==================================
-// NETWORK PERFORMANCE MONITORING
-// ==================================
+// ==========================================
+// NETWORK DIAGNOSTIC ASSISTANT
+// ==========================================
+
+const diagnosticDatabase = {
+
+    router: {
+
+        title: "Router Unreachable",
+
+        cause:
+            "The router may be powered off, an interface may be down, " +
+            "or the router may have an incorrect IP configuration.",
+
+        steps: [
+
+            "Check router power and interface status.",
+
+            "Use show ip interface brief to inspect interfaces.",
+
+            "Verify the router interface IP addresses.",
+
+            "Check whether the connected link is physically active.",
+
+            "Use ping to test router connectivity."
+
+        ]
+
+    },
+
+    pc: {
+
+        title: "PC-to-PC Communication Failure",
+
+        cause:
+            "Possible causes include an incorrect IP address, " +
+            "incorrect default gateway, routing problems or ACL restrictions.",
+
+        steps: [
+
+            "Check the source and destination PC IP addresses.",
+
+            "Verify subnet masks on both PCs.",
+
+            "Verify the default gateway configuration.",
+
+            "Use ping to test the destination PC.",
+
+            "Check routing tables using show ip route.",
+
+            "Inspect ACL rules for blocked traffic."
+
+        ]
+
+    },
+
+    ospf: {
+
+        title: "OSPF Neighbor Not Established",
+
+        cause:
+            "OSPF neighbors may fail to establish due to mismatched " +
+            "area IDs, network configuration, timers or inactive interfaces.",
+
+        steps: [
+
+            "Run show ip ospf neighbor.",
+
+            "Check interface IP addresses and subnet masks.",
+
+            "Verify both routers use the same OSPF area.",
+
+            "Check OSPF network statements.",
+
+            "Verify interfaces are enabled using no shutdown.",
+
+            "Inspect routing configuration."
+
+        ]
+
+    },
+
+    acl: {
+
+        title: "Unexpected Traffic Blocking",
+
+        cause:
+            "An access control list may be denying traffic that should " +
+            "be permitted, or an ACL may be applied to the wrong interface.",
+
+        steps: [
+
+            "Run show access-lists.",
+
+            "Inspect ACL permit and deny statements.",
+
+            "Verify source and destination IP addresses.",
+
+            "Check the interface where the ACL is applied.",
+
+            "Use show running-config to inspect ACL configuration."
+
+        ]
+
+    },
+
+    link: {
+
+        title: "Inter-Router Link Failure",
+
+        cause:
+            "A router-to-router interface may be down, the cable may be " +
+            "disconnected, or the interface configuration may be incorrect.",
+
+        steps: [
+
+            "Run show ip interface brief on both routers.",
+
+            "Check whether the connected interfaces are up/up.",
+
+            "Verify the IP addresses at both ends of the link.",
+
+            "Check the physical connection in Packet Tracer.",
+
+            "Use no shutdown if the interface is administratively down.",
+
+            "Verify OSPF neighbor status after restoring the link."
+
+        ]
+
+    }
+
+};
+
+
+// ==========================================
+// RUN NETWORK DIAGNOSIS
+// ==========================================
+
+function runNetworkDiagnosis() {
+
+    const selectedProblem =
+        document.getElementById("diagnostic-problem").value;
+
+    const resultBox =
+        document.getElementById("diagnostic-result");
+
+    if (!selectedProblem) {
+
+        alert("Please select a network problem first.");
+
+        return;
+
+    }
+
+    const diagnosis =
+        diagnosticDatabase[selectedProblem];
+
+    document.getElementById("diagnostic-result-title")
+        .textContent = diagnosis.title;
+
+    document.getElementById("diagnostic-cause")
+        .textContent = diagnosis.cause;
+
+    const stepsList =
+        document.getElementById("diagnostic-steps");
+
+    stepsList.innerHTML = "";
+
+    diagnosis.steps.forEach(function(step) {
+
+        const listItem = document.createElement("li");
+
+        listItem.textContent = step;
+
+        stepsList.appendChild(listItem);
+
+    });
+
+    resultBox.classList.remove("hidden");
+
+    addLog(
+        "DIAGNOSTICS",
+        "Troubleshooting guide generated for " + diagnosis.title,
+        "yellow-text"
+    );
+
+}
+
+
+// ==========================================
+// EXPORT INCIDENT REPORT AS CSV
+// ==========================================
+
+function exportIncidentReport() {
+
+    if (incidentRecords.length === 0) {
+
+        alert("No incident records available to export.");
+
+        return;
+
+    }
+
+    const headers = [
+
+        "Incident ID",
+        "Event",
+        "Affected Link",
+        "Detection Time",
+        "Status",
+        "Resolution Time"
+
+    ];
+
+    const rows = incidentRecords.map(function(record) {
+
+        return [
+
+            record.id,
+            record.event,
+            record.link,
+            record.time,
+            record.status,
+            record.resolutionTime || "Not Resolved"
+
+        ];
+
+    });
+
+    function escapeCSV(value) {
+
+        const text = String(value ?? "");
+
+        return '"' + text.replace(/"/g, '""') + '"';
+
+    }
+
+    const csvContent = [
+
+        headers.map(escapeCSV).join(","),
+
+        ...rows.map(function(row) {
+
+            return row.map(escapeCSV).join(",");
+
+        })
+
+    ].join("\r\n");
+
+    const blob = new Blob(
+        ["\uFEFF" + csvContent],
+        {
+            type: "text/csv;charset=utf-8;"
+        }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const downloadLink = document.createElement("a");
+
+    downloadLink.href = url;
+
+    downloadLink.download =
+        "NetShield_Incident_Report.csv";
+
+    document.body.appendChild(downloadLink);
+
+    downloadLink.click();
+
+    document.body.removeChild(downloadLink);
+
+    URL.revokeObjectURL(url);
+
+    addLog(
+        "REPORT",
+        "Incident history exported as CSV.",
+        "green-text"
+    );
+
+}
+
+
+// ==========================================
+// PERFORMANCE MONITORING
+// ==========================================
 
 let responseHistory = [
+
     18, 22, 20, 25, 21, 23, 18
+
 ];
 
 
+// ==========================================
+// UPDATE PERFORMANCE MONITORING
+// ==========================================
+
 function updatePerformanceMonitoring() {
 
-    const failedCount =
-        Object.values(failedLinks).filter(Boolean).length;
-
-
-    // SIMULATED RESPONSE TIME
+    const failedCount = Object.values(failedLinks)
+        .filter(Boolean).length;
 
     const responseTime = failedCount > 0
-
         ? Math.floor(Math.random() * 15) + 30
-
         : Math.floor(Math.random() * 15) + 15;
 
+    responseHistory.push(responseTime);
+
+    if (responseHistory.length > 7) {
+
+        responseHistory.shift();
+
+    }
 
     document.getElementById("response-time").textContent =
         responseTime + " ms";
 
-
-    // ROUTER HEALTH
-
     document.getElementById("active-routers").textContent =
         "3 / 3";
+
+    const availability =
+        ((3 - failedCount) / 3) * 100;
+
+    document.getElementById("availability").textContent =
+        availability.toFixed(1) + "%";
+
+    document.getElementById("uptime").textContent =
+        failedCount > 0 ? "99.8%" : "99.9%";
 
     document.getElementById("r0-health").textContent =
         "● ONLINE";
@@ -699,105 +1216,70 @@ function updatePerformanceMonitoring() {
     document.getElementById("r2-health").textContent =
         "● ONLINE";
 
-
-    // R0-R1 STATUS
-
-    updateLinkStatus(
-        "link-r0-r1",
-        "R1-R0",
-        "● ACTIVE"
-    );
-
-
-    // R0-R2 STATUS
-
-    updateLinkStatus(
-        "link-r0-r2",
-        "R0-R2",
-        "● ACTIVE"
-    );
-
-
-    // R1-R2 STATUS
-
-    const r1r2 =
-        document.getElementById("link-r1-r2");
-
-    if (r1r2) {
-
-        if (failedLinks["R1-R2"]) {
-
-            r1r2.textContent = "● FAILED";
-            r1r2.className = "red-text";
-
-        } else {
-
-            r1r2.textContent = "● ACL RESTRICTED";
-            r1r2.className = "red-text";
-
-        }
-
-    }
-
-
-    // AVAILABILITY - ILLUSTRATIVE
-
-    document.getElementById("availability").textContent =
-
-        failedCount > 0
-            ? Math.round((3 - failedCount) / 3 * 100) + "%"
-            : "100%";
-
-
-    // UPTIME - ILLUSTRATIVE
-
-    document.getElementById("uptime").textContent =
-
-        failedCount > 0 ? "99.8%" : "99.9%";
-
-
-    // RESPONSE HISTORY
-
-    responseHistory.push(responseTime);
-
-    if (responseHistory.length > 7) {
-        responseHistory.shift();
-    }
+    updateLinkStatus();
 
     updatePerformanceChart();
 
 }
 
 
-// ==================================
+// ==========================================
 // UPDATE LINK STATUS
-// ==================================
+// ==========================================
 
-function updateLinkStatus(elementID, linkID, normalStatus) {
+function updateLinkStatus() {
 
-    const element =
-        document.getElementById(elementID);
+    const linkR0R1 =
+        document.getElementById("link-r0-r1");
 
-    if (!element) return;
+    const linkR0R2 =
+        document.getElementById("link-r0-r2");
 
-    if (failedLinks[linkID]) {
+    const linkR1R2 =
+        document.getElementById("link-r1-r2");
 
-        element.textContent = "● FAILED";
-        element.className = "red-text";
+    if (failedLinks["R1-R0"]) {
+
+        linkR0R1.textContent = "● FAILED";
+        linkR0R1.className = "red-text";
 
     } else {
 
-        element.textContent = normalStatus;
-        element.className = "green-text";
+        linkR0R1.textContent = "● ACTIVE";
+        linkR0R1.className = "green-text";
+
+    }
+
+    if (failedLinks["R0-R2"]) {
+
+        linkR0R2.textContent = "● FAILED";
+        linkR0R2.className = "red-text";
+
+    } else {
+
+        linkR0R2.textContent = "● ACTIVE";
+        linkR0R2.className = "green-text";
+
+    }
+
+    if (failedLinks["R1-R2"]) {
+
+        linkR1R2.textContent = "● FAILED";
+        linkR1R2.className = "red-text";
+
+    } else {
+
+        linkR1R2.textContent = "● ACL RESTRICTED";
+        linkR1R2.className = "red-text";
 
     }
 
 }
 
 
-// ==================================
-// PERFORMANCE GRAPH
-// ==================================
+// ==========================================
+// PERFORMANCE CHART
+// ==========================================
 
 function updatePerformanceChart() {
 
@@ -808,15 +1290,14 @@ function updatePerformanceChart() {
 
     chart.innerHTML = "";
 
-    responseHistory.forEach(value => {
+    responseHistory.forEach(function(value, index) {
 
         const bar = document.createElement("div");
 
         bar.className = "chart-bar";
 
         bar.style.height =
-            Math.min(value * 2, 100) + "%";
-
+            Math.max(value * 4, 20) + "px";
 
         const label = document.createElement("span");
 
@@ -831,18 +1312,39 @@ function updatePerformanceChart() {
 }
 
 
-// ==================================
+// ==========================================
 // INITIALIZE DASHBOARD
-// ==================================
-
-updatePerformanceMonitoring();
-
-setInterval(updatePerformanceMonitoring, 3000);
+// ==========================================
 
 updateIncidentCounters();
 
+updatePerformanceMonitoring();
+
 addLog(
     "SYSTEM",
-    "NetShield dashboard initialized successfully.",
+    "NetShield network monitoring dashboard initialized.",
     "green-text"
 );
+
+addLog(
+    "OSPF",
+    "Three-router OSPF topology monitoring initialized.",
+    "green-text"
+);
+
+addLog(
+    "SECURITY",
+    "Extended ACL 100 monitoring enabled.",
+    "yellow-text"
+);
+
+
+// ==========================================
+// AUTOMATIC PERFORMANCE UPDATE
+// ==========================================
+
+setInterval(function() {
+
+    updatePerformanceMonitoring();
+
+}, 3000);

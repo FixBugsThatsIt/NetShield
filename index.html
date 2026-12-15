@@ -97,40 +97,22 @@
                  viewBox="0 0 800 620"
                  preserveAspectRatio="none">
 
-                <!-- R0 TO R1 -->
-                <line x1="180" y1="310"
-                      x2="620" y2="310"/>
+                <line x1="180" y1="310" x2="620" y2="310"/>
+                <line x1="180" y1="310" x2="400" y2="470"/>
 
-                <!-- R0 TO R2 -->
-                <line x1="180" y1="310"
-                      x2="400" y2="470"/>
-
-                <!-- R1 TO R2 - RESTRICTED TRAFFIC -->
                 <line id="topology-link-r1-r2"
                       class="restricted-link"
                       x1="620" y1="310"
                       x2="400" y2="470"/>
 
-                <!-- FACULTY PCS -->
-                <line x1="100" y1="145"
-                      x2="180" y2="260"/>
+                <line x1="100" y1="145" x2="180" y2="260"/>
+                <line x1="250" y1="145" x2="180" y2="260"/>
 
-                <line x1="250" y1="145"
-                      x2="180" y2="260"/>
+                <line x1="550" y1="145" x2="620" y2="260"/>
+                <line x1="700" y1="145" x2="620" y2="260"/>
 
-                <!-- ADMIN PCS -->
-                <line x1="550" y1="145"
-                      x2="620" y2="260"/>
-
-                <line x1="700" y1="145"
-                      x2="620" y2="260"/>
-
-                <!-- LAB PCS -->
-                <line x1="330" y1="575"
-                      x2="400" y2="525"/>
-
-                <line x1="470" y1="575"
-                      x2="400" y2="525"/>
+                <line x1="330" y1="575" x2="400" y2="525"/>
+                <line x1="470" y1="575" x2="400" y2="525"/>
 
                 <text x="400" y="292">10.0.12.0/30</text>
                 <text x="260" y="390">10.0.13.0/30</text>
@@ -138,7 +120,6 @@
 
             </svg>
 
-            <!-- FACULTY PCS -->
             <div class="pc-node faculty-pc1">
                 <div class="pc-icon">🖥️</div>
                 <h4>Faculty-PC1</h4>
@@ -153,7 +134,6 @@
                 <span class="online">● ONLINE</span>
             </div>
 
-            <!-- ADMIN PCS -->
             <div class="pc-node admin-pc1">
                 <div class="pc-icon">🖥️</div>
                 <h4>ADMIN-PC1</h4>
@@ -168,7 +148,6 @@
                 <span class="online">● ONLINE</span>
             </div>
 
-            <!-- ROUTERS -->
             <div class="packet-router router-r0">
                 <div class="router-icon">R0</div>
                 <h3>Faculty Router</h3>
@@ -190,7 +169,6 @@
                 <span class="online">● ONLINE</span>
             </div>
 
-            <!-- LAB PCS -->
             <div class="pc-node lab-pc1">
                 <div class="pc-icon">🖥️</div>
                 <h4>LAB-PC1</h4>
@@ -208,16 +186,11 @@
         </div>
 
         <div class="topology-legend">
-            <span>
-                <i class="legend-line"></i>
-                Active Router Link
-            </span>
-
+            <span><i class="legend-line"></i> Active Router Link</span>
             <span class="red-text">
                 <i class="legend-line restricted-legend"></i>
                 ACL-Restricted Traffic
             </span>
-
             <span class="green-text">● Active Router</span>
             <span class="green-text">● End Device</span>
         </div>
@@ -242,54 +215,20 @@
         <div class="panel">
             <h3>Routing Protocol Status</h3>
 
-            <div class="info-row">
-                <span>Protocol</span>
-                <strong class="green-text">OSPF</strong>
-            </div>
-
-            <div class="info-row">
-                <span>Process ID</span>
-                <strong>1</strong>
-            </div>
-
-            <div class="info-row">
-                <span>Area</span>
-                <strong>0 (Backbone)</strong>
-            </div>
-
-            <div class="info-row">
-                <span>Router Neighbors</span>
-                <strong>2 on each router</strong>
-            </div>
-
-            <div class="info-row">
-                <span>Routing Type</span>
-                <strong>Dynamic / Link State</strong>
-            </div>
+            <div class="info-row"><span>Protocol</span><strong class="green-text">OSPF</strong></div>
+            <div class="info-row"><span>Process ID</span><strong>1</strong></div>
+            <div class="info-row"><span>Area</span><strong>0 (Backbone)</strong></div>
+            <div class="info-row"><span>Router Neighbors</span><strong>2 on each router</strong></div>
+            <div class="info-row"><span>Routing Type</span><strong>Dynamic / Link State</strong></div>
         </div>
 
         <div class="panel">
             <h3>Department Networks</h3>
 
-            <div class="info-row">
-                <span>Administration</span>
-                <strong>192.168.10.0/24</strong>
-            </div>
-
-            <div class="info-row">
-                <span>Computer Lab</span>
-                <strong>192.168.20.0/24</strong>
-            </div>
-
-            <div class="info-row">
-                <span>Faculty</span>
-                <strong>192.168.30.0/24</strong>
-            </div>
-
-            <div class="info-row">
-                <span>Routing Area</span>
-                <strong>Area 0</strong>
-            </div>
+            <div class="info-row"><span>Administration</span><strong>192.168.10.0/24</strong></div>
+            <div class="info-row"><span>Computer Lab</span><strong>192.168.20.0/24</strong></div>
+            <div class="info-row"><span>Faculty</span><strong>192.168.30.0/24</strong></div>
+            <div class="info-row"><span>Routing Area</span><strong>Area 0</strong></div>
         </div>
 
     </div>
@@ -309,7 +248,6 @@
 
         <div class="table-wrapper">
             <table>
-
                 <thead>
                     <tr>
                         <th>Source</th>
@@ -320,40 +258,26 @@
                 </thead>
 
                 <tbody>
-
                     <tr>
                         <td>192.168.10.2</td>
                         <td>192.168.30.2</td>
                         <td><span class="blocked">DENY</span></td>
-                        <td>
-                            <span class="allowed">
-                                Configured in Packet Tracer
-                            </span>
-                        </td>
+                        <td><span class="allowed">Configured in Packet Tracer</span></td>
                     </tr>
 
                     <tr>
                         <td>Any</td>
                         <td>Any</td>
                         <td><span class="allowed">PERMIT</span></td>
-                        <td>
-                            <span class="allowed">
-                                Configured in Packet Tracer
-                            </span>
-                        </td>
+                        <td><span class="allowed">Configured in Packet Tracer</span></td>
                     </tr>
 
                     <tr>
                         <td>R1 – Administration Router</td>
                         <td>R2 – Computer Lab Router</td>
                         <td><span class="blocked">RESTRICTED</span></td>
-                        <td>
-                            <span class="pending">
-                                Cisco ACL configuration pending
-                            </span>
-                        </td>
+                        <td><span class="pending">Cisco ACL configuration pending</span></td>
                     </tr>
-
                 </tbody>
             </table>
         </div>
@@ -361,10 +285,8 @@
         <p class="note">
             ACL 100 currently blocks ADMIN-PC1 (192.168.10.2)
             from accessing Faculty-PC1 (192.168.30.2).
-
             The R1–R2 traffic restriction is a dashboard demonstration
             only until its ACL is configured and tested in Packet Tracer.
-
             A traffic restriction is not the same as physically
             shutting down the router link.
         </p>
@@ -394,20 +316,14 @@
             <p class="note">
                 Dashboard demonstration only. This does not change
                 the actual Packet Tracer router configuration.
-
                 The R1–R2 ACL restriction is a separate
                 traffic-control demonstration.
             </p>
         </div>
 
         <div class="buttons">
-            <button class="danger-btn" onclick="simulateFailure()">
-                Simulate Link Failure
-            </button>
-
-            <button class="success-btn" onclick="restoreLink()">
-                Restore Link
-            </button>
+            <button class="danger-btn" onclick="simulateFailure()">Simulate Link Failure</button>
+            <button class="success-btn" onclick="restoreLink()">Restore Link</button>
         </div>
 
     </div>
@@ -447,16 +363,12 @@
 
         <div class="section-heading">
             <h3>Incident Investigation</h3>
-            <span id="incident-badge" class="incident-badge">
-                NO ACTIVE INCIDENT
-            </span>
+            <span id="incident-badge" class="incident-badge">NO ACTIVE INCIDENT</span>
         </div>
 
         <div id="no-incident" class="no-incident">
             <div class="incident-icon">✓</div>
-
             <h3>No Active Network Incidents</h3>
-
             <p>
                 The network is operating in its normal demonstration
                 state. Use the failure simulation to generate an incident.
@@ -470,10 +382,7 @@
                     <span class="small-label">INCIDENT IDENTIFIER</span>
                     <h2 id="incident-id">NS-0001</h2>
                 </div>
-
-                <span id="incident-severity" class="severity-badge">
-                    HIGH
-                </span>
+                <span id="incident-severity" class="severity-badge">HIGH</span>
             </div>
 
             <div class="incident-grid">
@@ -490,9 +399,7 @@
 
                 <div class="incident-info">
                     <span>Affected Departments</span>
-                    <strong id="affected-departments">
-                        Administration & Faculty
-                    </strong>
+                    <strong id="affected-departments">Administration & Faculty</strong>
                 </div>
 
                 <div class="incident-info">
@@ -507,22 +414,17 @@
 
                 <div class="incident-info">
                     <span>Incident Status</span>
-                    <strong id="incident-status" class="yellow-text">
-                        INVESTIGATING
-                    </strong>
+                    <strong id="incident-status" class="yellow-text">INVESTIGATING</strong>
                 </div>
 
             </div>
 
             <div class="diagnostic-box">
                 <h3>Diagnostic Analysis</h3>
-                <p id="diagnostic-message">
-                    A connection failure has been simulated.
-                </p>
+                <p id="diagnostic-message">A connection failure has been simulated.</p>
             </div>
 
             <div class="alternate-path-box">
-
                 <h3>Alternative Routing Path</h3>
 
                 <div class="route-path">
@@ -539,7 +441,6 @@
                     is enforced for the same traffic, this alternate
                     route cannot carry that traffic.
                 </p>
-
             </div>
 
             <div id="resolution-message" class="resolution-message hidden">
@@ -556,12 +457,17 @@
 
         <div class="section-heading">
             <h3>Incident History</h3>
-            <span class="tag">Recorded Events</span>
+
+            <div class="history-actions">
+                <span class="tag">Recorded Events</span>
+                <button class="export-btn" onclick="exportIncidentReport()">
+                    ↓ Export CSV Report
+                </button>
+            </div>
         </div>
 
         <div class="table-wrapper">
             <table>
-
                 <thead>
                     <tr>
                         <th>Incident ID</th>
@@ -574,12 +480,9 @@
 
                 <tbody id="incident-history">
                     <tr id="empty-history">
-                        <td colspan="5" class="empty-history">
-                            No incidents recorded yet.
-                        </td>
+                        <td colspan="5" class="empty-history">No incidents recorded yet.</td>
                     </tr>
                 </tbody>
-
             </table>
         </div>
 
@@ -587,8 +490,47 @@
             Incident records are generated by the dashboard demonstration.
             They are not automatically collected from Packet Tracer.
         </p>
+    </div>
+
+    <!-- NEW: NETWORK DIAGNOSTIC ASSISTANT -->
+    <div class="panel diagnostic-assistant">
+
+        <div class="section-heading">
+            <h3>Network Diagnostic Assistant</h3>
+            <span class="tag">Troubleshooting Support</span>
+        </div>
+
+        <p class="assistant-description">
+            Select a connectivity problem to view possible causes
+            and recommended troubleshooting steps.
+        </p>
+
+        <div class="diagnostic-controls">
+
+            <select id="diagnostic-problem">
+                <option value="">Select a network problem</option>
+                <option value="router">Router is unreachable</option>
+                <option value="pc">PC cannot communicate with another PC</option>
+                <option value="ospf">OSPF neighbor is not established</option>
+                <option value="acl">Traffic is blocked unexpectedly</option>
+                <option value="link">Inter-router link is down</option>
+            </select>
+
+            <button class="diagnose-btn" onclick="runNetworkDiagnosis()">
+                Diagnose Problem
+            </button>
+
+        </div>
+
+        <div id="diagnostic-result" class="diagnostic-result hidden" aria-live="polite">
+            <h4 id="diagnostic-result-title">Diagnostic Result</h4>
+            <p id="diagnostic-cause"></p>
+            <h4>Recommended Troubleshooting</h4>
+            <ul id="diagnostic-steps"></ul>
+        </div>
 
     </div>
+
 </section>
 
 <!-- PERFORMANCE MONITORING -->
@@ -601,7 +543,6 @@
 
     <div class="performance-notice">
         <span>ℹ DEMONSTRATION MODE</span>
-
         <p>
             Performance values are simulated for dashboard demonstration.
             They are not live measurements from Cisco Packet Tracer.
@@ -636,9 +577,7 @@
 
     </div>
 
-    <!-- ROUTER HEALTH -->
     <div class="panel performance-panel">
-
         <h3>Router Health Status</h3>
 
         <div class="router-health-grid">
@@ -670,41 +609,30 @@
         </div>
     </div>
 
-    <!-- LINK STATUS -->
     <div class="panel performance-panel">
-
         <h3>Inter-Router Link & Traffic Status</h3>
 
         <div class="link-health-grid">
 
             <div class="link-item">
                 <span>R0 ↔ R1</span>
-                <strong id="link-r0-r1" class="green-text">
-                    ● ACTIVE
-                </strong>
+                <strong id="link-r0-r1" class="green-text">● ACTIVE</strong>
             </div>
 
             <div class="link-item">
                 <span>R0 ↔ R2</span>
-                <strong id="link-r0-r2" class="green-text">
-                    ● ACTIVE
-                </strong>
+                <strong id="link-r0-r2" class="green-text">● ACTIVE</strong>
             </div>
 
             <div class="link-item">
                 <span>R1 ↔ R2</span>
-                <strong id="link-r1-r2" class="red-text">
-                    ● ACL RESTRICTED
-                </strong>
-                <small class="pending">
-                    Traffic restriction shown in demo
-                </small>
+                <strong id="link-r1-r2" class="red-text">● ACL RESTRICTED</strong>
+                <small class="pending">Traffic restriction shown in demo</small>
             </div>
 
         </div>
     </div>
 
-    <!-- RESPONSE TIME CHART -->
     <div class="panel performance-panel">
 
         <div class="section-heading">
@@ -731,46 +659,34 @@
 
         <div class="section-heading">
             <h3>Recent Events</h3>
-            <button class="clear-btn" onclick="clearLogs()">
-                Clear Logs
-            </button>
+            <button class="clear-btn" onclick="clearLogs()">Clear Logs</button>
         </div>
 
         <div id="log-list">
 
             <div class="log-item">
                 <span class="log-time">SYSTEM</span>
-                <span class="green-text">
-                    Network dashboard initialized
-                </span>
+                <span class="green-text">Network dashboard initialized</span>
             </div>
 
             <div class="log-item">
                 <span class="log-time">OSPF</span>
-                <span class="green-text">
-                    Three-router OSPF topology configured
-                </span>
+                <span class="green-text">Three-router OSPF topology configured</span>
             </div>
 
             <div class="log-item">
                 <span class="log-time">SECURITY</span>
-                <span class="yellow-text">
-                    Extended ACL 100 enabled
-                </span>
+                <span class="yellow-text">Extended ACL 100 enabled</span>
             </div>
 
             <div class="log-item">
                 <span class="log-time">NETWORK</span>
-                <span class="green-text">
-                    Six end devices represented in topology
-                </span>
+                <span class="green-text">Six end devices represented in topology</span>
             </div>
 
             <div class="log-item">
                 <span class="log-time">SECURITY</span>
-                <span class="red-text">
-                    R1–R2 traffic restriction displayed in demo mode
-                </span>
+                <span class="red-text">R1–R2 traffic restriction displayed in demo mode</span>
             </div>
 
         </div>

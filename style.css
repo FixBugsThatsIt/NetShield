@@ -1139,3 +1139,179 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+/* ==========================================
+   DEVICE INTERFACE DETAILS
+========================================== */
+
+.device-modal-content {
+    width: 520px;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.interface-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+.interface-table th,
+.interface-table td {
+    padding: 11px 8px;
+    text-align: left;
+    font-size: 12px;
+    border-bottom: 1px solid #29364b;
+}
+
+.interface-table th {
+    background: #1a2a42;
+    color: #38bdf8;
+}
+
+.interface-table td {
+    color: #cbd5e1;
+}
+
+.interface-status {
+    color: #4ade80;
+    font-weight: bold;
+}
+
+.device-section-title {
+    color: #38bdf8;
+    font-size: 14px;
+    margin-top: 22px;
+    margin-bottom: 12px;
+}
+
+.device-detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 11px 0;
+    border-bottom: 1px solid #29364b;
+    font-size: 12px;
+}
+
+.device-detail-row span {
+    color: #94a3b8;
+}
+
+.device-detail-row strong {
+    color: #e2e8f0;
+    text-align: right;
+}
+
+/* ==========================================
+   NETWORK DIAGNOSTIC ASSISTANT
+========================================== */
+
+.diagnostic-assistant {
+    margin-bottom: 25px;
+}
+
+.assistant-description {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.diagnostic-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.diagnostic-controls select {
+    flex: 1;
+    min-width: 220px;
+    background: #101a2b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    padding: 12px;
+    font-size: 13px;
+}
+
+.diagnose-btn {
+    background: #075985;
+    color: white;
+}
+
+.diagnose-btn:hover {
+    background: #0284c7;
+}
+
+.diagnostic-result {
+    margin-top: 20px;
+    padding: 20px;
+    background: #101a2b;
+    border: 1px solid #38bdf8;
+    border-radius: 10px;
+}
+
+.diagnostic-result h4 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.diagnostic-result p,
+.diagnostic-result li {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.diagnostic-result ul {
+    padding-left: 22px;
+    margin-top: 8px;
+}
+
+/* ==========================================
+   INCIDENT CSV EXPORT
+========================================== */
+
+.history-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.export-btn {
+    background: #075985;
+    color: white;
+    padding: 10px 14px;
+    font-size: 12px;
+}
+
+.export-btn:hover {
+    background: #0284c7;
+}
+
+/* ==========================================
+   RESPONSIVE ADDITIONS
+========================================== */
+
+@media(max-width: 650px) {
+
+    .diagnostic-controls {
+        flex-direction: column;
+    }
+
+    .diagnostic-controls select,
+    .diagnose-btn {
+        width: 100%;
+    }
+
+    .history-actions {
+        align-items: flex-start;
+    }
+
+    .device-modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+}
